@@ -1,0 +1,838 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ==========================================================================
+   1. Theme Variables & Dark/Light Mode
+   ========================================================================== */
+:root {
+  --bg-light: #18181A;
+  --sidebar-bg: #121214;
+  --sidebar-text: #EAE5D9;
+  --sidebar-text-muted: #8C8894;
+  --sidebar-lavender: #E27B88;
+  --sidebar-hover: rgba(184, 50, 66, 0.18);
+  --card-bg: #212124;
+  --text-main: #FFFFFF;
+  --text-muted: #A3A0AB;
+  --accent: #B83242;
+  --accent-hover: #9E2232;
+  --border-color: rgba(184, 50, 66, 0.35);
+  --input-bg: #111113;
+  --form-bg: #212124;
+  --banner-bg: linear-gradient(135deg, #2b1115 0%, #4a1c22 100%);
+  --badge-major: rgba(184, 50, 66, 0.25);
+  --badge-major-text: #E27B88;
+  --badge-minor: rgba(163, 160, 171, 0.2);
+  --badge-minor-text: #A3A0AB;
+  --danger: #9E2232;
+  --danger-hover: #7A1825;
+}
+
+html.light-mode, body.light-mode {
+  --bg-light: #F4F1EA;
+  --sidebar-bg: #EAE5D9;
+  --sidebar-text: #18181A;
+  --sidebar-text-muted: #625E6B;
+  --sidebar-lavender: #B83242;
+  --sidebar-hover: rgba(184, 50, 66, 0.12);
+  --card-bg: #FFFFFF;
+  --text-main: #18181A;
+  --text-muted: #625E6B;
+  --accent: #B83242;
+  --accent-hover: #9E2232;
+  --border-color: #E2C9CC;
+  --input-bg: #FFFFFF;
+  --form-bg: #FFFFFF;
+  --banner-bg: linear-gradient(135deg, #B83242 0%, #7A1825 100%);
+  --badge-major: rgba(184, 50, 66, 0.12);
+  --badge-major-text: #B83242;
+  --badge-minor: rgba(98, 94, 107, 0.12);
+  --badge-minor-text: #625E6B;
+  --danger: #B83242;
+  --danger-hover: #9E2232;
+}
+
+/* ==========================================================================
+   2. Base Reset & Layout
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  background-color: var(--bg-light);
+  color: var(--text-main);
+  overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* ==========================================================================
+   3. Desktop Sidebar Styles
+   ========================================================================== */
+.sidebar {
+  width: 260px;
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border-color);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.brand {
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.brand img {
+  max-width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: contain;
+  display: block;
+}
+
+.nav-section-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--sidebar-lavender);
+  margin-bottom: 16px;
+  opacity: 0.9;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item a {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  color: var(--sidebar-text-muted);
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s ease;
+}
+
+.nav-item.active a, .nav-item a:hover {
+  background-color: var(--sidebar-hover);
+  color: var(--sidebar-lavender);
+}
+
+.pixel-icon {
+  width: 25px;         
+  height: 25px;
+  margin-right: 5px;  
+  flex-shrink: 0;     
+  color: var(--sidebar-text-muted); 
+  transition: color 0.2s ease;
+}
+
+.nav-item.active .pixel-icon,
+.nav-item a:hover .pixel-icon {
+  color: var(--sidebar-lavender); 
+}
+
+.sidebar > div:nth-child(2) {
+  margin-top: 24px;
+}
+
+.sidebar > div:nth-child(2) ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar > div:nth-child(2) li a {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  color: var(--sidebar-text-muted);
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.sidebar > div:nth-child(2) li a:hover {
+  background-color: var(--sidebar-hover);
+  color: var(--sidebar-lavender);
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 2px solid var(--border-color);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.user-profile .name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sidebar-text);
+}
+
+/* ==========================================================================
+   4. Main Content Wrapper
+   ========================================================================== */
+.main-content {
+  flex: 1;
+  padding: 32px 40px;
+  overflow-y: auto;
+}
+
+.welcome-banner {
+  width: 100%;
+  height: 330px;
+  border-radius: 16px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.welcome-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  display: block;
+}
+
+.semester-section {
+  margin-bottom: 40px;
+}
+
+.semester-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px dashed var(--border-color);
+  padding-bottom: 10px;
+}
+
+.semester-title {
+  font-family: 'VT323', monospace;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--sidebar-lavender);
+}
+
+.course-count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   5. Course Grid & Subject Cards
+   ========================================================================== */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+  padding-top: 8px;
+}
+
+.subject-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  position: relative !important;
+}
+
+.subject-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  z-index: 2;
+}
+
+.image-container {
+  width: 100%;
+  height: 130px;
+  background-color: var(--input-bg);
+  overflow: hidden;
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.context-container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.type-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.type-badge.major {
+  background-color: var(--badge-major);
+  color: var(--badge-major-text);
+}
+
+.type-badge.minor {
+  background-color: var(--badge-minor);
+  color: var(--badge-minor-text);
+}
+
+.course-name {
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--sidebar-lavender);
+  margin-top: 2px;
+}
+
+.teacher-name {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Add Class Card Button */
+.add-class-card {
+  background: rgba(184, 50, 66, 0.05);
+  border: 2px dashed var(--border-color);
+  border-radius: 14px;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--sidebar-lavender);
+  transition: all 0.25s ease;
+  padding: 20px;
+  text-align: center;
+}
+
+.add-class-card:hover {
+  background: var(--sidebar-hover);
+  border-color: var(--accent);
+  transform: translateY(-5px);
+}
+
+.add-class-card .plus-icon {
+  font-size: 36px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.add-class-card span {
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+}
+
+.card-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+/* Card Option Three Dots Button */
+.card-menu-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(18, 18, 20, 0.75);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.subject-card:hover .card-menu-btn {
+  opacity: 1;
+}
+
+.card-menu-btn:hover {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.card-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 42px;
+  right: 8px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  z-index: 20;
+  overflow: hidden;
+}
+
+.card-dropdown-menu.active {
+  display: flex;
+  flex-direction: column;
+}
+
+.delete-class-btn {
+  background: transparent;
+  border: none;
+  color: #B83242;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.delete-class-btn:hover {
+  background: rgba(184, 50, 66, 0.15);
+}
+
+/* ==========================================================================
+   6. Custom Class Modal Styling
+   ========================================================================== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 28px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 460px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.modal-header {
+  font-family: 'VT323', monospace;
+  font-size: 28px;
+  color: var(--sidebar-lavender);
+  margin-bottom: 20px;
+  border-bottom: 1px dashed var(--border-color);
+  padding-bottom: 8px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.form-group input, 
+.form-group select {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--input-bg);
+  color: var(--text-main);
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+  border-color: var(--accent);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn-cancel {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-cancel:hover {
+  background: var(--sidebar-hover);
+  color: var(--sidebar-lavender);
+}
+
+.btn-save {
+  background: var(--accent);
+  color: #FFFFFF;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.2s ease;
+}
+
+.btn-save:hover {
+  background: var(--accent-hover);
+}
+
+/* ==========================================================================
+   7. Mobile Hidden Components (Default Desktop)
+   ========================================================================== */
+.mobile-top-bar, 
+.mobile-bottom-nav, 
+.side-drawer, 
+.drawer-overlay {
+  display: none;
+}
+
+/* ==========================================================================
+   8. Mobile View Rules
+   ========================================================================== */
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .sidebar {
+    display: none !important;
+  }
+
+  .main-content {
+    padding: 16px 16px 80px 16px;
+    overflow-y: visible;
+  }
+
+  .welcome-banner {
+    height: 180px;
+    margin-bottom: 20px;
+  }
+
+  .course-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+
+  /* Mobile Top Bar */
+  .mobile-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .menu-btn,
+  .menu-btn:hover {
+    background: transparent !important;
+    border: none !important;
+    color: var(--accent) !important;
+    transform: none !important;
+    padding: 0 !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+
+  .mobile-brand img {
+    height: 58px;
+    object-fit: contain;
+  }
+
+  .mobile-top-bar .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mobile-top-bar .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Bottom Navigation Bar */
+  .mobile-bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: var(--sidebar-bg);
+    border-top: 1px solid var(--border-color);
+    z-index: 100;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .nav-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    text-decoration: none;
+    color: var(--sidebar-text-muted);
+    font-size: 11px;
+    gap: 3px;
+    text-align: center;
+  }
+
+  .nav-tab.active, .nav-tab:hover {
+    color: var(--accent);
+  }
+
+  .nav-tab .pixel-icon {
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 auto !important;
+    display: block;
+  }
+
+  /* Side Drawer Component */
+  .side-drawer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 260px;
+    height: 100%;
+    background-color: var(--sidebar-bg);
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.4);
+    z-index: 200;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 28px 20px;
+    overflow-y: auto;
+  }
+
+  .side-drawer.open {
+    left: 0;
+  }
+
+  .drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+
+  /* Exact style for the "LINKS & SETTINGS" header text */
+  .drawer-title {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--sidebar-lavender);
+  }
+
+  .close-btn,
+  .close-btn:hover {
+    background: transparent !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-size: 18px;
+    line-height: 1;
+    transform: none !important;
+    padding: 0 !important;
+    cursor: pointer;
+    opacity: 0.8;
+  }
+
+  .close-btn:hover {
+    opacity: 1;
+  }
+
+  /* Side Drawer Utility Links */
+ .side-drawer .utility-links {
+    margin-top: 10px;
+  }
+
+  .side-drawer .utility-links ul {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .side-drawer .utility-links li {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .side-drawer .utility-links li a,
+  .side-drawer .utility-links li a:visited {
+    display: block;
+    color: var(--sidebar-text-muted);
+    text-decoration: none !important;
+    font-size: 15px;
+    font-weight: 400;
+    padding: 12px 16px;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .side-drawer .utility-links li a:hover,
+  .side-drawer .utility-links li a.active {
+    background-color: var(--sidebar-hover) !important;
+    color: var(--sidebar-lavender) !important;
+  }
+
+  /* Drawer Footer & Logout Button */
+  .drawer-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border-color);
+  }
+
+  .drawer-logout-btn,
+  .drawer-logout-btn:hover {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent !important;
+    border: none !important;
+    color: var(--danger) !important;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    padding: 8px 0 !important;
+    transform: none !important;
+  }
+
+  .drawer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(2px);
+    z-index: 150;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .drawer-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

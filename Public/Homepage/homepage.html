@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="stylesheet" href="style.css">
+    <title>AvelHub Dashboard</title>
+
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Shared Universal Script -->
+    <script src="/JSscript/script.js" defer></script>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div>
+    <div class="brand">
+      <img src="imgs/BRAND_LOGO.png" alt="AvelHub Logo">
+    </div>
+
+    <div class="nav-section-title">Navigation</div>
+    <ul class="nav-list">
+      <li class="nav-item active">
+        <a href="#"><svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20h4v-6h2v6h4v2H4v-2h4v-6h2v6Zm-6 0H2V10h2v10Zm18 0h-2V10h2v10Zm-8-6h-4v-2h4v2Zm-8-4H4V8h2v2Zm14 0h-2V8h2v2ZM8 8H6V6h2v2Zm10 0h-2V6h2v2Zm-8-2H8V4h2v2Zm6 0h-2V4h2v2Zm-2-2h-4V2h4v2Z"/></svg> Dashboard</a>
+      </li>
+      <li class="nav-item">
+        <a href="FilesPage/filesPage.html"><svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M20 20H4v-2h16v2ZM4 18H2V6h2v12Zm18 0h-2V8h2v10ZM20 8H10V6H4V4h8v2h8v2Z"/></svg>Files</a>
+      </li>
+      <li class="nav-item">
+        <a href="QPICompute/QPI.html"><svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19 22H5v-2h14v2ZM5 20H3V4h2v16Zm16 0h-2V4h2v16ZM9 18H7v-2h2v2Zm4 0h-2v-2h2v2Zm4 0h-2v-2h2v2Zm-8-4H7v-2h2v2Zm4 0h-2v-2h2v2Zm4 0h-2v-2h2v2Zm0-4H7V6h10v4Zm2-6H5V2h14v2Z"/></svg>QPI Calculator</a>
+      </li>
+      <li class="nav-item">
+        <a href="About/about.html"><svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M18 22H6V20H18V22ZM6 20H4V18H6V20ZM20 20H18V18H20V20ZM4 18H2V6H4V18ZM22 18H20V6H22V18ZM13 17H11V11H13V17ZM13 9H11V7H13V9ZM6 6H4V4H6V6ZM20 6H18V4H20V6ZM18 4H6V2H18V4Z"/></svg>About</a>
+      </li>
+    </ul>
+  </div>
+
+  <div>
+    <div class="utility-links">
+      <div class="nav-section-title">Links</div>
+      <ul>
+        <li><a href="https://xavierateneo.github.io/discovery.html" target="_blank">XU Canvas</a></li>
+        <li><a href="https://docs.google.com/document/u/0/?tgif=d" target="_blank">Google Docs</a></li>
+        <li><a href="https://www.messenger.com/t/24147804271582649" target="_blank">Messenger</a></li>
+      </ul>
+    </div>
+
+    <div class="user-profile">
+      <div class="avatar" id="avatar-container" style="cursor: pointer;" title="Click to change profile picture">
+        <img id="avatar-img" alt="User Profile Picture">
+      </div>
+
+      <input type="file" id="pfp-input" accept="image/*" style="display: none;">
+
+      <div class="user-info" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+        <div class="name"><span id="user-display"></span></div>
+        <button id="logoutBtn" style="background: none; border: none; cursor: pointer; color: var(--text-muted, #888); font-size: 14px; padding: 4px;" title="Log Out">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h7v2H5v14h7v2zm11-4l-1.375-1.45l2.55-2.55H9v-2h8.175l-2.55-2.55L16 7l5 5z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Mobile Top Header Bar -->
+<div class="mobile-top-bar">
+  <button id="menuToggleBtn" class="menu-btn" aria-label="Open Menu">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+    </svg>
+  </button>
+  <div class="mobile-brand">
+    <img src="imgs/BRAND_LOGO.png" alt="AvelHub Logo">
+  </div>
+  <div class="avatar" id="mobile-avatar-container">
+    <img id="mobile-avatar-img" alt="User Profile Picture">
+  </div>
+</div>
+
+<!-- Off-Canvas Slide Drawer -->
+<div id="sideDrawer" class="side-drawer">
+  <div class="drawer-header">
+    <span class="nav-section-title">Links & Settings</span>
+    <button id="closeDrawerBtn" class="close-btn">✕</button>
+  </div>
+  <div class="utility-links">
+    <ul>
+      <li><a href="https://xavierateneo.github.io/discovery.html" target="_blank">XU Canvas</a></li>
+      <li><a href="https://docs.google.com/document/u/0/?tgif=d" target="_blank">Google Docs</a></li>
+      <li><a href="https://www.messenger.com/t/24147804271582649" target="_blank">Messenger</a></li>
+    </ul>
+  </div>
+  <div class="drawer-footer">
+    <button id="mobileLogoutBtn" class="drawer-logout-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h7v2H5v14h7v2zm11-4l-1.375-1.45l2.55-2.55H9v-2h8.175l-2.55-2.55L16 7l5 5z"/></svg>
+      Log Out
+    </button>
+  </div>
+</div>
+<div id="drawerOverlay" class="drawer-overlay"></div>
+
+<!-- Mobile Bottom Navigation Bar -->
+<nav class="mobile-bottom-nav">
+  <a href="#" class="nav-tab active">
+    <svg class="pixel-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20h4v-6h2v6h4v2H4v-2h4v-6h2v6Zm-6 0H2V10h2v10Zm18 0h-2V10h2v10Zm-8-6h-4v-2h4v2Zm-8-4H4V8h2v2Zm14 0h-2V8h2v2ZM8 8H6V6h2v2Zm10 0h-2V6h2v2Zm-8-2H8V4h2v2Zm6 0h-2V4h2v2Zm-2-2h-4V2h4v2Z"/></svg>
+    <span>Home</span>
+  </a>
+  <a href="FilesPage/filesPage.html" class="nav-tab">
+    <svg class="pixel-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 20H4v-2h16v2ZM4 18H2V6h2v12Zm18 0h-2V8h2v10ZM20 8H10V6H4V4h8v2h8v2Z"/></svg>
+    <span>Files</span>
+  </a>
+  <a href="QPICompute/QPI.html" class="nav-tab">
+    <svg class="pixel-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 22H5v-2h14v2ZM5 20H3V4h2v16Zm16 0h-2V4h2v16ZM9 18H7v-2h2v2Zm4 0h-2v-2h2v2Zm4 0h-2v-2h2v2Zm-8-4H7v-2h2v2Zm4 0h-2v-2h2v2Zm4 0h-2v-2h2v2Zm0-4H7V6h10v4Zm2-6H5V2h14v2Z"/></svg>
+    <span>QPI</span>
+  </a>
+  <a href="About/about.html" class="nav-tab">
+    <svg class="pixel-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18 22H6V20H18V22ZM6 20H4V18H6V20ZM20 20H18V18H20V20ZM4 18H2V6H4V18ZM22 18H20V6H22V18ZM13 17H11V11H13V17ZM13 9H11V7H13V9ZM6 6H4V4H6V6ZM20 6H18V4H20V6ZM18 4H6V2H18V4Z"/></svg>
+    <span>About</span>
+  </a>
+</nav>
+
+<main class="main-content">
+  <!-- Banner -->
+  <div class="dashboard-banner">
+    <img src="imgs/banner.jpg" alt="Dashboard Banner" id="bannerImg">
+  </div>
+
+  <div class="main-body-content">
+    <!-- Header Section -->
+    <div class="header">
+      <div>
+        <h1>Dashboard ~</h1>
+        <p class="header-subtitle">Welcome back! Here is your daily overview.</p>
+      </div>
+      <button id="themeToggle" class="btn-secondary" aria-label="Toggle color theme">
+        <span class="theme-icon">🌓</span>
+      </button>
+    </div>
+
+    <div class="dashboard-grid">
+
+      <!-- Classes Section -->
+      <section class="classes-section">
+        <div class="classes-header">
+          <h2 class="class-title">Classes ୨୧.✧</h2>
+          <select id="classSemSelect" class="schedule-sem-select">
+            <option value="1st_1st">1ST YEAR 1ST SEMESTER</option>
+            <option value="1st_2nd">1ST YEAR 2ND SEMESTER</option>
+            <option value="2nd_1st" selected>2ND YEAR 1ST SEMESTER</option>
+            <option value="2nd_2nd">2ND YEAR 2ND SEMESTER</option>
+            <option value="3rd_1st">3RD YEAR 1ST SEMESTER</option>
+            <option value="3rd_2nd">3RD YEAR 2ND SEMESTER</option>
+            <option value="4th_1st">4TH YEAR 1ST SEMESTER</option>
+            <option value="4th_2nd">4TH YEAR 2ND SEMESTER</option>
+          </select>
+        </div>
+
+        <div class="classes-grid" id="classesGrid"></div>
+
+        <div class="collapse-btn-wrapper">
+          <button id="toggleClassesBtn" class="collapse-btn" aria-label="Toggle Classes">
+            <span class="arrow-icon">▼</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Calendar & Dates Row -->
+      <div class="grid-two-columns">
+        <section class="card calendar-card">
+          <div class="card-title">Calendar</div>
+          <form id="quick-event-form" class="inline-event-form" style="display: none;"></form>
+
+          <div class="calendar-widget">
+            <div class="calendar-header">
+              <button id="prevMonthBtn" class="cal-btn">&lt;</button>
+              <h3 id="calendarMonthYear">September 2026</h3>
+              <button id="nextMonthBtn" class="cal-btn">&gt;</button>
+            </div>
+            
+            <div class="calendar-weekdays">
+              <div>Sun</div>
+              <div>Mon</div>
+              <div>Tue</div>
+              <div>Wed</div>
+              <div>Thu</div>
+              <div>Fri</div>
+              <div>Sat</div>
+            </div>
+            
+            <div id="calendarDays" class="calendar-days-grid"></div>
+          </div>
+        </section>
+
+        <section class="card dates-card dates-card-bordered">
+          <div class="card-title">Dates to remember</div>
+
+          <div class="dates-section">
+            <h5>1st Semester</h5>
+            <ul>
+              <li>Prelims - Sept 7 - 12</li>
+              <li>Midterms - Oct 5 - 10</li>
+              <li>Semi-Finals - Nov 9 - 14</li>
+              <li>Finals - Dec 10 - 16</li>
+            </ul>
+          </div>
+          <hr>
+          <div class="dates-section">
+            <h5>2nd Semester</h5>
+            <ul>
+              <li>Prelims - Feb 15 - 20</li>
+              <li>Midterms - March 15 - 20</li>
+              <li>Semi-Finals - April 19 - 24</li>
+              <li>Finals - May 20 - 26</li>
+            </ul>
+          </div>
+          <hr> 
+          <div class="dates-section">
+            <h5>Events</h5>
+            <ul>
+              <li>ORSEM - July 27 - 31</li>
+              <li>GAOT - Aug 24 - 26</li>
+              <li>TXC - Sept ## - ##</li>
+              <li>XU FESTIVAL DAYS - Sept ## - ##</li>
+            </ul>
+          </div>
+          <hr>
+
+          <div class="dates-section">
+            <h5>Holidays</h5>
+            <h6>2026</h6>
+            <ul>
+              <li>Ninoy Aquino Day - August 21</li>
+              <li>Nat'l Heroes Day - August 31</li>
+              <li>All Saints Day - November 1</li>
+              <li>All Souls Day - November 2</li>
+              <li>Bonifacio Day - November 30</li>
+              <li>Immaculate Conception - December 8</li>
+              <li>Christmas Eve - December 24</li>
+              <li>Christmas Day - December 25</li>
+              <li>Rizal Day - December 30</li>
+              <li>New Year's Eve - December 31</li>
+            </ul>
+
+            <br>
+            <h6>2027</h6>
+            <ul>
+              <li>New Year's Day - January 1</li>
+              <li>Chinese New Year - February 6</li>
+              <li>Eidul-Fitar - March 9</li>
+              <li>Holy Thursday - March 25</li>
+              <li>Good Friday - March 26</li>
+              <li>Black Saturday - March 27</li>
+              <li>Easter Sunday - March 28</li>
+              <li>Araw ng Kagitingan - April 9</li>
+              <li>Labor Day - May 1</li>
+              <li>Independence Day - June 12</li>
+              <li>City Charter Day - June 15</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- To-Do Kanban Section -->
+      <div class="grid-two-columns">
+        <section class="card todo-card">
+          <div class="card-title">To Dos</div>
+          <form id="todoForm" onsubmit="return false;">
+            <input type="text" id="taskInput" placeholder="Type your task here..." required>
+            <input type="date" id="taskDateInput">
+            <button type="button" id="addTaskBtn">Add Task</button>
+          </form>
+
+          <div class="task-list-wrapper">
+            <div id="taskListContainer" class="task-cards-container"></div>
+          </div>
+        </section>
+
+        <!-- Image Widget Card Section -->
+        <section class="card image-widget-card">
+          <input type="file" id="widget-img-input" accept="image/*" style="display: none;">
+          <div class="cute-widget-frame">
+            <div class="image-container" id="widget-image-container">
+              <div class="widget-placeholder" id="widget-placeholder" style="pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+                <span class="plus-icon">✦</span>
+                <span>ATTACH IMG HERE</span>
+              </div>
+              <img id="widget-preview-img" class="widget-preview-img" alt="" style="display: none;">
+              <button id="widget-delete-btn" class="widget-delete-btn" title="Delete Image">✕</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Class Schedule Section -->
+      <section class="card schedule-card">
+        <div class="card-header-flex">
+          <div class="schedule-header-left">
+            <div class="card-title">Class Schedule</div>
+            <select id="scheduleSemSelect" class="schedule-sem-select">
+              <option value="1st_1st">1ST YEAR 1ST SEMESTER</option>
+              <option value="1st_2nd">1ST YEAR 2ND SEMESTER</option>
+              <option value="2nd_1st" selected>2ND YEAR 1ST SEMESTER</option>
+              <option value="2nd_2nd">2ND YEAR 2ND SEMESTER</option>
+              <option value="3rd_1st">3RD YEAR 1ST SEMESTER</option>
+              <option value="3rd_2nd">3RD YEAR 2ND SEMESTER</option>
+              <option value="4th_1st">4TH YEAR 1ST SEMESTER</option>
+              <option value="4th_2nd">4TH YEAR 2ND SEMESTER</option>
+            </select>
+          </div>
+          <input type="file" id="scheduleInput" accept="image/*" style="display: none;">
+          <button id="uploadScheduleBtn" class="btn-secondary">Upload</button>
+        </div>
+
+        <div class="schedule-image-wrapper">
+          <img src="imgs/SCHED.png" alt="Class Schedule" id="scheduleImage">
+        </div>
+      </section>
+
+<!-- Exam Checklist Section -->
+<section class="card exam-checklist-card">
+  <div class="card-header-flex">
+    <h2 class="card-title">Exam Checklist ✦.✧</h2>
+  </div>
+
+  <!-- Manual Class Input Form -->
+  <form id="addClassForm" style="display: flex; gap: 8px; margin-bottom: 12px;" onsubmit="return false;">
+    <input 
+      type="text" 
+      id="classNameInput" 
+      placeholder="Enter class name (e.g., CS 101)" 
+      required 
+      style="flex: 1; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border-color, #ccc); background-color: var(--input-bg, #fff); color: var(--text-main, #333);"
+    >
+    <button type="button" id="addClassBtn" class="btn-secondary">Add Class</button>
+  </form>
+
+  <div class="table-wrapper" style="overflow-x: auto;">
+    <table class="cute-checklist-table" style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th>Prelims</th>
+          <th>Midterms</th>
+          <th>Semi-Finals</th>
+          <th>Finals</th>
+          <th style="width: 50px; text-align: center;">Action</th>
+        </tr>
+      </thead>
+      <tbody id="examChecklistBody">
+        <!-- Dynamically rendered rows -->
+      </tbody>
+    </table>
+  </div>
+</section>
+
+    </div>
+  </div>
+</main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuBtn = document.getElementById('menuToggleBtn');
+    const closeBtn = document.getElementById('closeDrawerBtn');
+    const sideDrawer = document.getElementById('sideDrawer');
+    const overlay = document.getElementById('drawerOverlay');
+
+    function openDrawer() {
+      sideDrawer.classList.add('open');
+      overlay.classList.add('active');
+    }
+
+    function closeDrawer() {
+      sideDrawer.classList.remove('open');
+      overlay.classList.remove('active');
+    }
+
+    if (menuBtn) menuBtn.addEventListener('click', openDrawer);
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    if (overlay) overlay.addEventListener('click', closeDrawer);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Activity Tracker - Files</title>
+    
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/JSscript/script.js" defer></script>
+    <script>
+      if (localStorage.getItem('dashboard-theme') === 'light') {
+        document.documentElement.classList.add('light-mode');
+      }
+    </script>
+</head>
+<body>
+    <!-- Mobile Top Header Bar -->
+    <header class="mobile-top-bar">
+        <button id="menuOpenBtn" class="menu-btn" aria-label="Open Menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+            </svg>
+        </button>
+        <div class="mobile-brand">
+            <img src="../imgs/BRAND_LOGO.png" alt="AvelHub Logo">
+        </div>
+        <div class="avatar" id="mobile-avatar-container" title="Click to change profile picture">
+            <img id="mobile-avatar-img" alt="User Profile Picture">
+        </div>
+    </header>
+
+    <!-- Off-Canvas Mobile Side Drawer -->
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+<aside id="sideDrawer" class="side-drawer">
+  <div class="drawer-header">
+    <span class="drawer-title">LINKS & SETTINGS</span>
+    <button id="drawerCloseBtn" class="close-btn" aria-label="Close Menu">✕</button>
+  </div>
+
+  <div class="utility-links">
+    <ul>
+      <li><a href="https://xavierateneo.github.io/discovery.html" target="_blank">XU Canvas</a></li>
+      <li><a href="https://docs.google.com/document/u/0/?tgif=d" target="_blank">Google Docs</a></li>
+      <li><a href="https://www.messenger.com/t/24147804271582649" target="_blank">Messenger</a></li>
+    </ul>
+  </div>
+
+  <div class="drawer-footer">
+    <button id="mobileLogoutBtn" class="drawer-logout-btn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h7v2H5v14h7v2zm11-4l-1.375-1.45l2.55-2.55H9v-2h8.175l-2.55-2.55L16 7l5 5z"/>
+      </svg>
+      <span>Log Out</span>
+    </button>
+  </div>
+</aside>
+
+    <!-- Desktop Sidebar Panel -->
+    <aside class="sidebar">
+        <div>
+            <div class="brand">
+                <img src="../imgs/BRAND_LOGO.png" alt="AvelHub Logo">
+            </div>
+            
+            <div class="nav-section-title">Navigation</div>
+            <ul class="nav-list">
+                <li class="nav-item"><a href="../homepage.html"><svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20h4v-6h2v6h4v2H4v-2h4v-6h2v6Zm-6 0H2V10h2v10Zm18 0h-2V10h2v10Zm-8-6h-4v-2h4v2Zm-8-4H4V8h2v2Zm14 0h-2V8h2v2ZM8 8H6V6h2v2Zm10 0h-2V6h2v2Zm-8-2H8V4h2v2Zm6 0h-2V4h2v2Zm-2-2h-4V2h4v2Z"/></svg> Dashboard</a></li>
+                <li class="nav-item active"><a href="#"><svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M20 20H4v-2h16v2ZM4 18H2V6h2v12Zm18 0h-2V8h2v10ZM20 8H10V6H4V4h8v2h8v2Z"/></svg>Files</a></li>
+                <li class="nav-item"><a href="../QPICompute/QPI.html"><svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19 22H5v-2h14v2ZM5 20H3V4h2v16Zm16 0h-2V4h2v16ZM9 18H7v-2h2v2Zm4 0h-2v-2h2v2Zm4 0h-2v-2h2v2Zm-8-4H7v-2h2v2Zm4 0h-2v-2h2v2Zm4 0h-2v-2h2v2Zm0-4H7V6h10v4Zm2-6H5V2h14v2Z"/></svg>QPI Calculator</a></li>
+                <li class="nav-item"><a href="../About/about.html"><svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M18 22H6V20H18V22ZM6 20H4V18H6V20ZM20 20H18V18H20V20ZM4 18H2V6H4V18ZM22 18H20V6H22V18ZM13 17H11V11H13V17ZM13 9H11V7H13V9ZM6 6H4V4H6V6ZM20 6H18V4H20V6ZM18 4H6V2H18V4Z"/></svg>About</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <div class="utility-links">
+                <div class="nav-section-title">Links</div>
+                <ul>
+                    <li><a href="https://xavierateneo.github.io/discovery.html" target="_blank">XU Canvas</a></li>
+                    <li><a href="https://docs.google.com/document/u/0/?tgif=d" target="_blank">Google Docs</a></li>
+                    <li><a href="https://www.messenger.com/t/24147804271582649" target="_blank">Messenger</a></li>
+                </ul>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar" id="avatar-container" style="cursor: pointer;" title="Click to change profile picture">
+                    <img id="avatar-img" alt="User Profile Picture">
+                </div>
+                
+                <input type="file" id="pfp-input" accept="image/*" style="display: none;">
+                
+                <div class="user-info" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                    <div class="name"><span id="user-display"></span></div>
+
+                    <button id="logoutBtn" type="button" style="background: none; border: none; cursor: pointer; color: var(--text-muted, #888); font-size: 14px; padding: 4px;" title="Log Out">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h7v2H5v14h7v2zm11-4l-1.375-1.45l2.55-2.55H9v-2h8.175l-2.55-2.55L16 7l5 5z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <!-- Banner Header -->
+        <div class="welcome-banner">
+            <img src="./imgs/TOI.jpg" alt="Welcome Banner">
+        </div>
+
+        <!-- Dynamic Classes Section Container -->
+        <div id="dynamic-semesters-container"></div>
+    </main>
+
+    <!-- Create Class Modal -->
+    <div id="classModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 class="modal-header">Create New Class</h2>
+            <form id="createClassForm">
+                <div class="form-group">
+                    <label for="schoolYear">School Year / Semester</label>
+                    <select id="schoolYear" required>
+                        <option value="" disabled selected>Select Semester</option>
+                        <option value="1st Year, 1st Semester">1st Year, 1st Semester</option>
+                        <option value="1st Year, 2nd Semester">1st Year, 2nd Semester</option>
+                        <option value="1st Year, Summer">1st Year, Summer</option>
+                        <option value="2nd Year, 1st Semester">2nd Year, 1st Semester</option>
+                        <option value="2nd Year, 2nd Semester">2nd Year, 2nd Semester</option>
+                        <option value="2nd Year, Summer">2nd Year, Summer</option>
+                        <option value="3rd Year, 1st Semester">3rd Year, 1st Semester</option>
+                        <option value="3rd Year, 2nd Semester">3rd Year, 2nd Semester</option>
+                        <option value="3rd Year, Summer">3rd Year, Summer</option>
+                        <option value="4th Year, 1st Semester">4th Year, 1st Semester</option>
+                        <option value="4th Year, 2nd Semester">4th Year, 2nd Semester</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="classTitle">Class Code (Title)</label>
+                    <input type="text" id="classTitle" placeholder="e.g., CC 13" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fullTitle">Full Subject Name</label>
+                    <input type="text" id="fullTitle" placeholder="e.g., Data Structures & Algorithms" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="courseType">Course Type</label>
+                    <select id="courseType" required>
+                        <option value="Major">Major</option>
+                        <option value="Minor">Minor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="teacher">Instructor / Teacher</label>
+                    <input type="text" id="teacher" placeholder="e.g., Sir Jofe Britania Reyes" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="classImg">Class Cover Image (Optional)</label>
+                    <input type="file" id="classImg" accept="image/*">
+                </div>
+
+                <p id="class-error-msg" style="color: #ff4d4d; font-size: 0.85rem; margin-top: 8px; min-height: 1.2em;"></p>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="closeClassModalBtn">Cancel</button>
+                    <button type="submit" class="btn-save">Save Class</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav">
+        <a href="../homepage.html" class="nav-tab">
+            <svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20h4v-6h2v6h4v2H4v-2h4v-6h2v6Zm-6 0H2V10h2v10Zm18 0h-2V10h2v10Zm-8-6h-4v-2h4v2Zm-8-4H4V8h2v2Zm14 0h-2V8h2v2ZM8 8H6V6h2v2Zm10 0h-2V6h2v2Zm-8-2H8V4h2v2Zm6 0h-2V4h2v2Zm-2-2h-4V2h4v2Z"/></svg>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-tab active">
+            <svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M20 20H4v-2h16v2ZM4 18H2V6h2v12Zm18 0h-2V8h2v10ZM20 8H10V6H4V4h8v2h8v2Z"/></svg>
+            <span>Files</span>
+        </a>
+        <a href="../QPICompute/QPI.html" class="nav-tab">
+            <svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19 22H5v-2h14v2ZM5 20H3V4h2v16Zm16 0h-2V4h2v16ZM9 18H7v-2h2v2Zm4 0h-2v-2h2v2Zm4 0h-2v-2h2v2Zm-8-4H7v-2h2v2Zm4 0h-2v-2h2v2Zm4 0h-2v-2h2v2Zm0-4H7V6h10v4Zm2-6H5V2h14v2Z"/></svg>
+            <span>QPI</span>
+        </a>
+        <a href="../About/about.html" class="nav-tab">
+            <svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M18 22H6V20H18V22ZM6 20H4V18H6V20ZM20 20H18V18H20V20ZM4 18H2V6H4V18ZM22 18H20V6H22V18ZM13 17H11V11H13V17ZM13 9H11V7H13V9ZM6 6H4V4H6V6ZM20 6H18V4H20V6ZM18 4H6V2H18V4Z"/></svg>
+            <span>About</span>
+        </a>
+    </nav>
+
+<script>
+    const DEFAULT_CLASS_IMG = 'https://upuyhwvoytrdpbqsmtpd.supabase.co/storage/v1/object/public/avelhub-storage/7791120123c7fda92c3c9271f7f8d75d.jpg';
+
+    async function handleLogout() {
+        try {
+            const client = window.supabaseClient || window.supabase;
+            if (client && client.auth) await client.auth.signOut();
+        } catch (e) {
+            console.error('Logout error:', e);
+        } finally {
+            window.location.href = '/Public/Login/login.html';
+        }
+    }
+
+    async function getActiveUser() {
+        if (typeof requireAuth === 'function') {
+            try {
+                const u = await requireAuth();
+                if (u) return u;
+            } catch (e) {
+                console.warn('requireAuth check failed, fallback to direct auth check', e);
+            }
+        }
+        const client = window.supabaseClient || window.supabase;
+        if (client && client.auth) {
+            const { data } = await client.auth.getUser();
+            return data?.user || null;
+        }
+        return null;
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        // Mobile Side Drawer Logic
+        const menuOpenBtn = document.getElementById('menuOpenBtn');
+        const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+        const sideDrawer = document.getElementById('sideDrawer');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+
+        function toggleDrawer(open) {
+            if (sideDrawer && drawerOverlay) {
+                if (open) {
+                    sideDrawer.classList.add('open');
+                    drawerOverlay.classList.add('active');
+                } else {
+                    sideDrawer.classList.remove('open');
+                    drawerOverlay.classList.remove('active');
+                }
+            }
+        }
+
+        if (menuOpenBtn) menuOpenBtn.addEventListener('click', () => toggleDrawer(true));
+        if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', () => toggleDrawer(false));
+        if (drawerOverlay) drawerOverlay.addEventListener('click', () => toggleDrawer(false));
+
+        // Logout Button Handlers
+        const logoutBtn = document.getElementById('logoutBtn');
+        const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
+
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                handleLogout();
+            });
+        }
+        if (mobileLogoutBtn) {
+            mobileLogoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                handleLogout();
+            });
+        }
+
+        let user = await getActiveUser();
+
+        const modal = document.getElementById('classModal');
+        const closeBtn = document.getElementById('closeClassModalBtn');
+        const form = document.getElementById('createClassForm');
+        const errorMsg = document.getElementById('class-error-msg');
+
+        const openModal = () => modal.classList.add('active');
+        const closeModal = () => {
+            modal.classList.remove('active');
+            form.reset();
+            errorMsg.textContent = '';
+        };
+
+        closeBtn.addEventListener('click', closeModal);
+
+        await loadUserClasses(user?.id, openModal);
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorMsg.textContent = '';
+
+            const currentUser = await getActiveUser();
+            if (!currentUser) {
+                errorMsg.textContent = 'User session not found. Please log in.';
+                return;
+            }
+
+            const schoolYear = document.getElementById('schoolYear').value;
+            const title = document.getElementById('classTitle').value.trim();
+            const fullTitle = document.getElementById('fullTitle').value.trim();
+            const courseType = document.getElementById('courseType').value;
+            const teacher = document.getElementById('teacher').value.trim();
+            const imgFile = document.getElementById('classImg').files[0];
+
+            const client = window.supabaseClient || window.supabase;
+
+            try {
+                let imageUrl = null;
+
+                if (imgFile) {
+                    if (typeof uploadFileToStorage === 'function') {
+                        const uploadedUrl = await uploadFileToStorage(imgFile, `class_images/${currentUser.id}`);
+                        if (uploadedUrl) imageUrl = uploadedUrl;
+                    } else {
+                        const fileExt = imgFile.name.split('.').pop();
+                        const path = `class_images/${currentUser.id}/${Date.now()}.${fileExt}`;
+                        const { error: uploadError } = await client.storage
+                            .from('avelhub-storage')
+                            .upload(path, imgFile);
+
+                        if (!uploadError) {
+                            const { data } = client.storage
+                                .from('avelhub-storage')
+                                .getPublicUrl(path);
+                            imageUrl = data.publicUrl;
+                        }
+                    }
+                }
+
+                const { error } = await client.from('classes').insert([
+                    {
+                        user_id: currentUser.id,
+                        school_year: schoolYear,
+                        title: title,
+                        full_title: fullTitle,
+                        course_type: courseType,
+                        teacher: teacher,
+                        image_url: imageUrl
+                    }
+                ]);
+
+                if (error) throw error;
+
+                closeModal();
+                await loadUserClasses(currentUser.id, openModal);
+
+            } catch (err) {
+                console.error('Error creating class:', err);
+                errorMsg.textContent = err.message || 'Failed to create class.';
+            }
+        });
+    });
+
+    async function loadUserClasses(userId, openModalFn) {
+        const container = document.getElementById('dynamic-semesters-container');
+        if (!container) return;
+
+        let classes = [];
+        const client = window.supabaseClient || window.supabase;
+
+        if (userId && client) {
+            const { data, error } = await client
+                .from('classes')
+                .select('*')
+                .eq('user_id', userId)
+                .order('created_at', { ascending: true });
+
+            if (!error) classes = data || [];
+        }
+
+        const SEMESTER_ORDER = [
+            "1st Year, 1st Semester", "1st Year, 2nd Semester", "1st Year, Summer",
+            "2nd Year, 1st Semester", "2nd Year, 2nd Semester", "2nd Year, Summer",
+            "3rd Year, 1st Semester", "3rd Year, 2nd Semester", "3rd Year, Summer",
+            "4th Year, 1st Semester", "4th Year, 2nd Semester"
+        ];
+
+        const grouped = {};
+        classes.forEach(cls => {
+            const sy = cls.school_year || 'Uncategorized';
+            if (!grouped[sy]) grouped[sy] = [];
+            grouped[sy].push(cls);
+        });
+
+        const semKeys = Object.keys(grouped).sort((a, b) => {
+            let indexA = SEMESTER_ORDER.indexOf(a);
+            let indexB = SEMESTER_ORDER.indexOf(b);
+            if (indexA === -1) indexA = 99;
+            if (indexB === -1) indexB = 99;
+            return indexA - indexB;
+        });
+
+        let htmlContent = '';
+
+        if (semKeys.length === 0) {
+            htmlContent = `
+                <div class="semester-section">
+                    <div class="semester-header">
+                        <h1 class="semester-title">Your Classes</h1>
+                    </div>
+                    <div class="course-grid">
+                        <div class="add-class-card" id="triggerAddClassCard">
+                            <div class="plus-icon">+</div>
+                            <span>Create New Class</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else {
+            semKeys.forEach((semTitle, index) => {
+                const list = grouped[semTitle];
+                const isLastGroup = index === semKeys.length - 1;
+
+                htmlContent += `
+                    <div class="semester-section">
+                        <div class="semester-header">
+                            <h1 class="semester-title">${semTitle}</h1>
+                            <span class="course-count">${list.length} ${list.length === 1 ? 'Course' : 'Courses'}</span>
+                        </div>
+                        <div class="course-grid">
+                            ${list.map(c => `
+                                <div class="subject-card" title="${c.full_title}">
+                                    <button type="button" class="card-menu-btn" data-id="${c.id}" aria-label="Class Options">⋮</button>
+                                    <div class="card-dropdown-menu" id="menu-${c.id}">
+                                        <button type="button" class="delete-class-btn" data-id="${c.id}">Delete Class</button>
+                                    </div>
+                                    <a href="./2Y1S/class.html?id=${c.id}" class="card-link">
+                                        <div class="image-container">
+                                            <img src="${c.image_url || DEFAULT_CLASS_IMG}" alt="${c.title}">
+                                        </div>
+                                        <div class="context-container">
+                                            <span class="type-badge ${c.course_type ? c.course_type.toLowerCase() : ''}">${c.course_type || 'General'} Subject</span>
+                                            <h3 class="course-name">${c.title}</h3>
+                                            <p class="teacher-name">${c.teacher || ''}</p>
+                                        </div>
+                                    </a>
+                                </div>
+                            `).join('')}
+                            
+                            ${isLastGroup ? `
+                                <div class="add-class-card" id="triggerAddClassCard">
+                                    <div class="plus-icon">+</div>
+                                    <span>Create New Class</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        container.innerHTML = htmlContent;
+
+        const triggerCard = document.getElementById('triggerAddClassCard');
+        if (triggerCard) {
+            triggerCard.addEventListener('click', openModalFn);
+        }
+
+        document.querySelectorAll('.card-menu-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                const classId = btn.getAttribute('data-id');
+                const menu = document.getElementById(`menu-${classId}`);
+                
+                document.querySelectorAll('.card-dropdown-menu').forEach(m => {
+                    if (m !== menu) m.classList.remove('active');
+                });
+                
+                menu.classList.toggle('active');
+            });
+        });
+
+        document.querySelectorAll('.delete-class-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                const classId = btn.getAttribute('data-id');
+                
+                if (confirm('Are you sure you want to delete this class?')) {
+                    const client = window.supabaseClient || window.supabase;
+                    const { error } = await client.from('classes').delete().eq('id', classId);
+
+                    if (error) {
+                        alert('Failed to delete class: ' + error.message);
+                    } else {
+                        loadUserClasses(userId, openModalFn);
+                    }
+                }
+            });
+        });
+
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.card-dropdown-menu').forEach(m => m.classList.remove('active'));
+        });
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/", "destination": "/Public/Login/login.html" },
+    { "source": "/login", "destination": "/Public/Login/login.html" },
+    { "source": "/signup", "destination": "/Public/Login/signup.html" },
+    { "source": "/homepage", "destination": "/Public/Homepage/homepage.html" },
+    { "source": "/files", "destination": "/Public/Homepage/FilesPage/filesPage.html" },
+    { "source": "/about", "destination": "/Public/Homepage/About/about.html" },
+    { "source": "/qpi", "destination": "/Public/Homepage/QPICompute/QPI.html" }
+  ]
+}

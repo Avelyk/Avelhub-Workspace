@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Class Overview</title>
+    
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/JSscript/script.js" defer></script>
+
+    <script>
+      if (localStorage.getItem('dashboard-theme') === 'light') {
+        document.documentElement.classList.add('light-mode');
+      }
+    </script>
+</head>
+<body>
+    <!-- Mobile Top Header Bar -->
+    <header class="mobile-top-bar">
+        <button id="menuOpenBtn" class="menu-btn" aria-label="Open Menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+            </svg>
+        </button>
+        <div class="mobile-brand">
+            <img src="../../imgs/BRAND_LOGO.png" alt="AvelHub Logo">
+        </div>
+        <div class="avatar" id="mobile-avatar-container" title="Click to change profile picture">
+            <img id="mobile-avatar-img" alt="User Profile Picture">
+        </div>
+    </header>
+
+    <!-- Off-Canvas Mobile Side Drawer -->
+    <div id="drawerOverlay" class="drawer-overlay"></div>
+<aside id="sideDrawer" class="side-drawer">
+  <div class="drawer-header">
+    <span class="drawer-title">LINKS & SETTINGS</span>
+    <button id="drawerCloseBtn" class="close-btn" aria-label="Close Menu">✕</button>
+  </div>
+
+  <div class="utility-links">
+    <ul>
+      <li><a href="https://xavierateneo.github.io/discovery.html" target="_blank">XU Canvas</a></li>
+      <li><a href="https://docs.google.com/document/u/0/?tgif=d" target="_blank">Google Docs</a></li>
+      <li><a href="https://www.messenger.com/t/24147804271582649" target="_blank">Messenger</a></li>
+    </ul>
+  </div>
+
+  <div class="drawer-footer">
+    <button id="mobileLogoutBtn" class="drawer-logout-btn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h7v2H5v14h7v2zm11-4l-1.375-1.45l2.55-2.55H9v-2h8.175l-2.55-2.55L16 7l5 5z"/>
+      </svg>
+      <span>Log Out</span>
+    </button>
+  </div>
+</aside>
+
+    <!-- Desktop Sidebar Panel -->
+    <aside class="sidebar">
+        <div>
+            <div class="brand">
+                <img src="../../imgs/BRAND_LOGO.png" alt="AvelHub Logo">
+            </div>
+            
+            <div class="nav-section-title">Navigation</div>
+            <ul class="nav-list">
+                <li class="nav-item"><a href="../../homepage.html"><svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20h4v-6h2v6h4v2H4v-2h4v-6h2v6Zm-6 0H2V10h2v10Zm18 0h-2V10h2v10Zm-8-6h-4v-2h4v2Zm-8-4H4V8h2v2Zm14 0h-2V8h2v2ZM8 8H6V6h2v2Zm10 0h-2V6h2v2Zm-8-2H8V4h2v2Zm6 0h-2V4h2v2Zm-2-2h-4V2h4v2Z"/></svg> Dashboard</a></li>
+                <li class="nav-item active"><a href="../filesPage.html"><svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M20 20H4v-2h16v2ZM4 18H2V6h2v12Zm18 0h-2V8h2v10ZM20 8H10V6H4V4h8v2h8v2Z"/></svg>Files</a></li>
+                <li class="nav-item"><a href="../../QPICompute/QPI.html"><svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19 22H5v-2h14v2ZM5 20H3V4h2v16Zm16 0h-2V4h2v16ZM9 18H7v-2h2v2Zm4 0h-2v-2h2v2Zm4 0h-2v-2h2v2Zm-8-4H7v-2h2v2Zm4 0h-2v-2h2v2Zm4 0h-2v-2h2v2Zm0-4H7V6h10v4Zm2-6H5V2h14v2Z"/></svg>QPI Calculator</a></li>
+                <li class="nav-item"><a href="../../About/about.html"><svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M18 22H6V20H18V22ZM6 20H4V18H6V20ZM20 20H18V18H20V20ZM4 18H2V6H4V18ZM22 18H20V6H22V18ZM13 17H11V11H13V17ZM13 9H11V7H13V9ZM6 6H4V4H6V6ZM20 6H18V4H20V6ZM18 4H6V2H18V4Z"/></svg>About</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <div class="utility-links">
+                <div class="nav-section-title">Links</div>
+                <ul>
+                    <li><a href="https://xavierateneo.github.io/discovery.html" target="_blank">XU Canvas</a></li>
+                    <li><a href="https://docs.google.com/document/u/0/?tgif=d" target="_blank">Google Docs</a></li>
+                    <li><a href="https://www.messenger.com/t/24147804271582649" target="_blank">Messenger</a></li>
+                </ul>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar" id="avatar-container" style="cursor: pointer;" title="Click to change profile picture">
+                    <img id="avatar-img" alt="User Profile Picture">
+                </div>
+                
+                <input type="file" id="pfp-input" accept="image/*" style="display: none;">
+                
+                <div class="user-info" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                    <div class="name"><span id="user-display"></span></div>
+
+                    <button id="logoutBtn" type="button" style="background: none; border: none; cursor: pointer; color: var(--text-muted, #888); font-size: 14px; padding: 4px;" title="Log Out">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h7v2H5v14h7v2zm11-4l-1.375-1.45l2.55-2.55H9v-2h8.175l-2.55-2.55L16 7l5 5z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <a href="../filesPage.html" class="back-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+            Back to Files
+        </a>
+
+        <div class="class-header">
+            <div>
+                <h1 class="class-title" id="displayClassTitle">Loading Class...</h1>
+                <p class="class-subtitle" id="displayClassSubtitle"></p>
+            </div>
+            <button class="add-resource-btn" id="openModalBtn">+ Add Link / File</button>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            <h3>No files or links added yet</h3>
+            <p>Click the <strong>+ Add Link / File</strong> button above to save your course materials.</p>
+        </div>
+
+        <div class="resource-grid" id="resourceGrid"></div>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav">
+        <a href="../../homepage.html" class="nav-tab">
+            <svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20h4v-6h2v6h4v2H4v-2h4v-6h2v6Zm-6 0H2V10h2v10Zm18 0h-2V10h2v10Zm-8-6h-4v-2h4v2Zm-8-4H4V8h2v2Zm14 0h-2V8h2v2ZM8 8H6V6h2v2Zm10 0h-2V6h2v2Zm-8-2H8V4h2v2Zm6 0h-2V4h2v2Zm-2-2h-4V2h4v2Z"/></svg>
+            <span>Home</span>
+        </a>
+        <a href="../filesPage.html" class="nav-tab active">
+            <svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M20 20H4v-2h16v2ZM4 18H2V6h2v12Zm18 0h-2V8h2v10ZM20 8H10V6H4V4h8v2h8v2Z"/></svg>
+            <span>Files</span>
+        </a>
+        <a href="../../QPICompute/QPI.html" class="nav-tab">
+            <svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M19 22H5v-2h14v2ZM5 20H3V4h2v16Zm16 0h-2V4h2v16ZM9 18H7v-2h2v2Zm4 0h-2v-2h2v2Zm4 0h-2v-2h2v2Zm-8-4H7v-2h2v2Zm4 0h-2v-2h2v2Zm4 0h-2v-2h2v2Zm0-4H7V6h10v4Zm2-6H5V2h14v2Z"/></svg>
+            <span>QPI</span>
+        </a>
+        <a href="../../About/about.html" class="nav-tab">
+            <svg class="pixel-icon" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M18 22H6V20H18V22ZM6 20H4V18H6V20ZM20 20H18V18H20V20ZM4 18H2V6H4V18ZM22 18H20V6H22V18ZM13 17H11V11H13V17ZM13 9H11V7H13V9ZM6 6H4V4H6V6ZM20 6H18V4H20V6ZM18 4H6V2H18V4Z"/></svg>
+            <span>About</span>
+        </a>
+    </nav>
+
+    <!-- Modal Form -->
+    <div class="modal-overlay" id="resourceModal">
+        <div class="modal-content">
+            <h2>Add New Resource</h2>
+            <form id="addResourceForm">
+                <label>Title</label>
+                <input type="text" id="resTitle" placeholder="e.g. Midterm Reviewer" required>
+
+                <label>File Type</label>
+                <select id="resType">
+                    <option value="gdocs">Google Docs / Slides / Sheets</option>
+                    <option value="canva">Canva Presentation</option>
+                    <option value="java">Java / Source Code</option>
+                    <option value="pdf">PDF Document</option>
+                    <option value="gdrive">Google Drive Folder / File</option>
+                    <option value="github">GitHub Repository</option>
+                    <option value="zip">ZIP / RAR Archive</option>
+                    <option value="media">Media / Video Link</option>
+                    <option value="other">Other Link</option>
+                </select>
+
+                <label>URL / File Link</label>
+                <input type="url" id="resUrl" placeholder="https://..." required>
+
+                <label>Short Description</label>
+                <textarea id="resDesc" rows="3" placeholder="Brief notes about this resource..."></textarea>
+
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" id="closeModalBtn">Cancel</button>
+                    <button type="submit" class="save-btn">Add Resource</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const CLASS_ID = urlParams.get('id');
+
+    async function handleLogout() {
+        try {
+            const client = window.supabaseClient || window.supabase;
+            if (client && client.auth) {
+                await client.auth.signOut();
+            }
+        } catch (err) {
+            console.error('Logout error:', err);
+        } finally {
+            window.location.href = '/Public/Login/login.html';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        // Drawer toggle handlers
+        const menuOpenBtn = document.getElementById('menuOpenBtn');
+        const menuCloseBtn = document.getElementById('menuCloseBtn');
+        const sideDrawer = document.getElementById('sideDrawer');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+
+        function toggleDrawer(open) {
+            if (sideDrawer && drawerOverlay) {
+                if (open) {
+                    sideDrawer.classList.add('open');
+                    drawerOverlay.classList.add('active');
+                } else {
+                    sideDrawer.classList.remove('open');
+                    drawerOverlay.classList.remove('active');
+                }
+            }
+        }
+
+        if (menuOpenBtn) menuOpenBtn.addEventListener('click', () => toggleDrawer(true));
+        if (menuCloseBtn) menuCloseBtn.addEventListener('click', () => toggleDrawer(false));
+        if (drawerOverlay) drawerOverlay.addEventListener('click', () => toggleDrawer(false));
+
+        // Logout handlers
+        const logoutBtn = document.getElementById('logoutBtn');
+        const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
+        
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                handleLogout();
+            });
+        }
+        if (mobileLogoutBtn) {
+            mobileLogoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                handleLogout();
+            });
+        }
+
+        const modal = document.getElementById('resourceModal');
+        const openBtn = document.getElementById('openModalBtn');
+        const closeBtn = document.getElementById('closeModalBtn');
+        const form = document.getElementById('addResourceForm');
+        const grid = document.getElementById('resourceGrid');
+        const emptyState = document.getElementById('emptyState');
+
+        if (openBtn && modal) openBtn.addEventListener('click', () => modal.classList.add('active'));
+        if (closeBtn && modal) closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('active');
+            });
+        }
+
+        if (typeof requireAuth !== 'function') return;
+        const user = await requireAuth();
+        if (!user || !CLASS_ID) return;
+
+        const client = window.supabaseClient || window.supabase;
+
+        async function loadHeader() {
+            const { data: cls } = await client
+                .from('classes')
+                .select('*')
+                .eq('id', CLASS_ID)
+                .single();
+
+            if (cls) {
+                document.title = `${cls.title} - ${cls.full_title}`;
+                document.getElementById('displayClassTitle').textContent = cls.title;
+                document.getElementById('displayClassSubtitle').textContent = `${cls.full_title} • ${cls.teacher}`;
+            }
+        }
+
+        async function loadResources() {
+            const { data: resources } = await client
+                .from('class_resources')
+                .select('*')
+                .eq('user_id', user.id)
+                .eq('class_id', CLASS_ID)
+                .order('created_at', { ascending: false });
+
+            grid.innerHTML = '';
+            if (resources && resources.length > 0) {
+                resources.forEach(item => renderCard(item));
+            }
+            checkEmptyState(resources ? resources.length : 0);
+        }
+
+        if (form) {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const title = document.getElementById('resTitle').value;
+                const type = document.getElementById('resType').value;
+                const url = document.getElementById('resUrl').value;
+                const description = document.getElementById('resDesc').value;
+
+                const { data, error } = await client
+                    .from('class_resources')
+                    .insert([{
+                        user_id: user.id,
+                        class_id: CLASS_ID,
+                        title,
+                        type,
+                        url,
+                        description
+                    }])
+                    .select();
+
+                if (error) {
+                    alert('Could not save resource: ' + error.message);
+                    return;
+                }
+
+                if (data && data.length > 0) renderCard(data[0], true);
+                form.reset();
+                modal.classList.remove('active');
+                checkEmptyState(grid.querySelectorAll('.resource-card').length);
+            });
+        }
+
+        if (grid) {
+            grid.addEventListener('click', async (e) => {
+                const deleteBtn = e.target.closest('.delete-card-btn');
+                if (deleteBtn) {
+                    const card = deleteBtn.closest('.resource-card');
+                    const resourceId = card.dataset.id;
+
+                    const { error } = await client
+                        .from('class_resources')
+                        .delete()
+                        .eq('id', resourceId);
+
+                    if (!error) {
+                        card.remove();
+                        checkEmptyState(grid.querySelectorAll('.resource-card').length);
+                    }
+                }
+            });
+        }
+
+        function renderCard(item, prepend = false) {
+            let previewSrc = '';
+
+            if (item.url.includes('docs.google.com')) {
+                previewSrc = item.url.replace(/\/(edit|view|sharing|usp=sharing).*/, '/preview');
+            } else if (item.url.includes('drive.google.com/file/d/')) {
+                previewSrc = item.url.replace(/\/view.*/, '/preview');
+            } else if (item.url.includes('canva.com/design/')) {
+                previewSrc = item.url.replace(/\/watch.*/, '/view?embed');
+            } else if (item.type === 'pdf') {
+                previewSrc = `https://docs.google.com/gview?url=${encodeURIComponent(item.url)}&embedded=true`;
+            }
+
+            const formattedDate = item.created_at 
+                ? new Date(item.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+                : new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+            const card = document.createElement('div');
+            card.className = 'resource-card';
+            card.dataset.id = item.id;
+
+            card.innerHTML = `
+                <div class="card-meta">
+                    <span class="type-pill ${item.type}">${item.type.toUpperCase()}</span>
+                    <div class="card-header-actions">
+                        <span class="date-pill">${formattedDate}</span>
+                        <button class="delete-card-btn" title="Delete resource">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="preview-container">
+                    ${previewSrc 
+                        ? `<iframe src="${previewSrc}" loading="lazy"></iframe>` 
+                        : `<div class="preview-fallback ${item.type}-fallback">
+                            <span>${item.type.toUpperCase()} Preview Unavailable</span>
+                           </div>`
+                    }
+                </div>
+                <div class="card-details">
+                    <h3 class="resource-title">${item.title}</h3>
+                    <p class="resource-desc">${item.description || 'No description provided.'}</p>
+                </div>
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="view-btn">View File</a>
+            `;
+
+            if (prepend) grid.prepend(card);
+            else grid.appendChild(card);
+        }
+
+        function checkEmptyState(count) {
+            if (emptyState) emptyState.style.display = count === 0 ? 'flex' : 'none';
+        }
+
+        await loadHeader();
+        await loadResources();
+    });
+</script>
+</body>
+</html>

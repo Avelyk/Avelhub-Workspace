@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/Public/Login/styles.css">
+    <title>Activity Tracker - Sign Up</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="bg-space">
+        <!-- Glowing Red Nebulas -->
+        <div class="bg-wave" style="width: 500px; height: 500px; top: -100px; left: -100px;"></div>
+        <div class="bg-wave" style="width: 400px; height: 400px; bottom: -50px; right: -50px;"></div>
+
+        <!-- Floating Background Planets -->
+        <div class="bg-planet-mini" style="width: 45px; height: 45px; top: 12%; right: 18%;"></div>
+        <div class="bg-planet-mini" style="width: 25px; height: 25px; bottom: 15%; left: 10%;"></div>
+
+        <!-- Scattered Pixel Stars -->
+        <span class="bg-star s1" style="top: 8%; left: 12%;"></span>
+        <span class="bg-star s2" style="top: 18%; left: 28%;"></span>
+        <span class="bg-star red s1" style="top: 25%; left: 8%;"></span>
+        <span class="bg-star s3" style="top: 14%; right: 35%;"></span>
+        <span class="bg-star red s2" style="top: 80%; left: 22%;"></span>
+        <span class="bg-star s1" style="bottom: 12%; left: 35%;"></span>
+        <span class="bg-star s2" style="bottom: 28%; right: 12%;"></span>
+        <span class="bg-star red s1" style="bottom: 8%; right: 25%;"></span>
+        <span class="bg-star s3" style="top: 45%; left: 5%;"></span>
+        <span class="bg-star s1" style="top: 50%; right: 6%;"></span>
+
+        <!-- Comets/Streaks -->
+        <span class="bg-comet" style="top: 15%; left: 40%;"></span>
+        <span class="bg-comet" style="bottom: 20%; right: 30%;"></span>
+    </div>
+    <div id="login-box">
+        <div class="brand-side">
+            <div class="stars-container">
+                <span class="star" style="top: 10%; left: 15%;"></span>
+                <span class="star" style="top: 40%; right: 10%;"></span>
+                <span class="star" style="bottom: 20%; left: 20%;"></span>
+                <span class="star" style="bottom: 15%; right: 15%;"></span>
+                <span class="shooting-star" style="top: 15%; left: 10%;"></span>
+                <span class="shooting-star" style="top: 35%; right: 5%;"></span>
+            </div>
+            
+            <div class="planet">
+                <div class="cloud cloud-1"></div>
+                <div class="cloud cloud-2"></div>
+            </div>
+            <h1 class="brand-title">AVELHUB</h1>
+        </div>
+
+        <div class="form-side">
+            <h1>Sign Up</h1>
+            <form id="signup-form" method="POST">                
+                <div class="input-group">
+                    <input type="text" id="name" name="username" placeholder="Username" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" id="email" name="email" placeholder="Email" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="password" name="password" placeholder="Password" required>
+                </div>
+
+                <p id="error-message" style="color: #ff4d4d; font-size: 0.9rem; margin-top: 5px; min-height: 1.2em; text-align: center;"></p>
+
+                <div class="button-group">
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                    <a href="/Public/Login/login.html" class="btn-secondary">Sign In</a>
+                </div>
+
+                <p class="forgot-text"><a href="#">Forgot Password?</a></p>
+            </form>
+
+            <div class="small-moon-placeholder"></div>
+        </div>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const SUPABASE_URL = 'https://upuyhwvoytrdpbqsmtpd.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwdXlod3ZveXRyZHBicXNtdHBkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkxNzE3NDQsImV4cCI6MjEwNDc0Nzc0NH0.tULVpljmFAeMW6yBPaOXXd7KckVrv2BQvUqlTrI7cqE'; 
+        const DEFAULT_AVATAR_URL = 'https://upuyhwvoytrdpbqsmtpd.supabase.co/storage/v1/object/public/avelhub-storage/68dced58fca04d5b4b757db3cf9fc873.jpg';
+
+        if (!window.supabaseClient && typeof supabase !== 'undefined') {
+            window.supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+        const supabaseClient = window.supabaseClient;
+
+        // Auto-redirect if user is already logged in
+        if (supabaseClient) {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (session) {
+                window.location.href = '/Public/Homepage/homepage.html';
+                return;
+            }
+        }
+
+        const signupForm = document.getElementById('signup-form');
+        const errorMessage = document.getElementById('error-message');
+
+        if (!signupForm) return;
+
+        signupForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (errorMessage) {
+                errorMessage.style.color = '#ff4d4d';
+                errorMessage.textContent = '';
+            }
+
+            const username = document.getElementById('name')?.value.trim();
+            const email = document.getElementById('email')?.value.trim();
+            const password = document.getElementById('password')?.value;
+
+            try {
+                const { data, error } = await supabaseClient.auth.signUp({
+                    email: email,
+                    password: password,
+                    options: {
+                        data: { 
+                            username: username,
+                            avatar_url: DEFAULT_AVATAR_URL
+                        }
+                    }
+                });
+
+                if (error) throw error;
+
+                if (data.user) {
+                    await supabaseClient.from('profiles').upsert([
+                        {
+                            id: data.user.id,
+                            username: username,
+                            avatar_url: DEFAULT_AVATAR_URL
+                        }
+                    ]);
+                }
+
+                if (data.session) {
+                    window.location.href = '/Public/Homepage/homepage.html';
+                } else {
+                    if (errorMessage) {
+                        errorMessage.style.color = '#4caf50';
+                        errorMessage.textContent = 'Account created! Please check your email for a confirmation link.';
+                    }
+                }
+
+            } catch (error) {
+                console.error('Signup error:', error);
+                if (errorMessage) {
+                    errorMessage.style.color = '#ff4d4d';
+                    errorMessage.textContent = error.message || 'Failed to create account. Please try again.';
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
