@@ -266,6 +266,18 @@ export function createSupabaseMock(options = {}) {
 
 const EXTERNAL_SCRIPT_TAG =
   /<script\b[^>]*\bsrc\s*=\s*["'][^"']*["'][^>]*>\s*<\/script>/gi;
+const SCRIPT_TAG = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+const SCRIPT_SRC = /\bsrc\s*=\s*["']([^"']+)["']/i;
+
+/**
+ * Resolve a `<script src>` to a file inside the repo. Returns null for network
+ * scripts (absolute URLs or protocol-relative URLs).
+ */
+function resolveLocalScript(src, pagePath) {
+  if (/^(?:[a-z]+:)?\/\//i.test(src)) return null;
+  if (src.startsWith('/')) return path.join(ROOT, src.slice(1));
+  return path.resolve(path.dirname(pagePath), src);
+}
 
 export async function flush(times = 8) {
   for (let index = 0; index < times; index += 1) {
@@ -275,8 +287,8 @@ export async function flush(times = 8) {
 
 /**
  * Load a real page from disk into jsdom, replace its network scripts with the
- * provided Supabase mock, and run the page's inline scripts plus the shared
- * /JSscript/script.js in browser-like order.
+ * provided Supabase mock, and run the page's inline scripts plus every local
+ * `<script src>` in document order.
  */
 export async function loadPage(relativePath, options = {}) {
   const {
@@ -287,7 +299,20 @@ export async function loadPage(relativePath, options = {}) {
 
   const filePath = path.join(ROOT, relativePath);
   const html = fs.readFileSync(filePath, 'utf8');
-  const hasSharedScript = /src\s*=\s*["']\/JSscript\/script\.js["']/.test(html);
+
+  // Collect local scripts before stripping the tags; network scripts (the
+  // Supabase CDN) are skipped and replaced by the mock below.
+  const localScripts = [];
+  SCRIPT_TAG.lastIndex = 0;
+  let scriptMatch;
+  while ((scriptMatch = SCRIPT_TAG.exec(html)) !== null) {
+    const src = SCRIPT_SRC.exec(scriptMatch[1])?.[1];
+    if (!src) continue;
+    const resolved = resolveLocalScript(src, filePath);
+    if (!resolved) continue;
+    localScripts.push({ src, path: resolved });
+  }
+
   const withoutExternalScripts = html.replace(EXTERNAL_SCRIPT_TAG, '');
 
   const inlineScripts = [];
@@ -343,10 +368,9 @@ export async function loadPage(relativePath, options = {}) {
     evaluate(script, `${relativePath} inline script #${index + 1}`);
   });
 
-  if (hasSharedScript) {
-    const sharedPath = path.join(ROOT, 'JSscript/script.js');
-    evaluate(fs.readFileSync(sharedPath, 'utf8'), 'JSscript/script.js');
-  }
+  localScripts.forEach(({ src, path: scriptPath }) => {
+    evaluate(fs.readFileSync(scriptPath, 'utf8'), src);
+  });
 
   if (!contentLoaded) {
     await new Promise((resolve) => {
