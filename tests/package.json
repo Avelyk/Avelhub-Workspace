@@ -1,0 +1,13 @@
+{
+  "name": "avelhub-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Characterization tests for the AvelHub static site",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}
