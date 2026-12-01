@@ -10,7 +10,7 @@
 ## Entrypoints and routing
 
 - `vercel.json` rewrites define the public URLs: `/`, `/login`, `/signup`, `/homepage`, `/files`, `/about`, `/qpi` → files under `Public/`. Add a matching rewrite if a new page needs a clean top-level URL, and use `/Public/...` absolute links (existing pages do).
-- Authenticated pages load the Supabase CDN script, then `/JSscript/script.js` (shared auth guard `requireAuth`, theme toggle, avatar/upload/task helpers). Login/signup are self-contained and duplicate their own Supabase client setup.
+- Authenticated pages load the Supabase CDN script, then `/JSscript/core.js` (shared auth guard `requireAuth`, profile/avatar helpers, `uploadFileToStorage`, theme toggle, logout). The dashboard additionally loads `/JSscript/dashboard.js`. Login/signup are self-contained and duplicate their own Supabase client setup.
 - `Public/Homepage/homepage.html` = dashboard; `FilesPage/filesPage.html` = class list; `QPICompute/QPI.html` = calculator; `About/about.html` = about.
 - `Public/Homepage/FilesPage/2Y1S/class.html?id=<class id>` is the single class-detail page for **every** semester. The `2Y1S` folder name is historical; all class cards link here with `?id=`.
 
@@ -18,20 +18,21 @@
 
 Tables used by the frontend: `profiles`, `classes`, `class_resources`, `tasks`, `exam_checklist`, `user_schedules`, `qpi_history`. Files use the `avelhub-storage` bucket. Login resolves usernames via the `get_email_by_username` RPC.
 
-- The Supabase URL and **anon** key are hardcoded in `JSscript/script.js`, `Public/Login/login.html`, and `Public/Login/signup.html`. The anon key is public by design; never commit or inject a service-role key into client code.
+- The Supabase URL and **anon** key are hardcoded in `JSscript/core.js`, `Public/Login/login.html`, and `Public/Login/signup.html`. The anon key is public by design; never commit or inject a service-role key into client code.
 - `profiles` rows are created client-side at signup and are needed for username/avatar display.
 
 ## Verification
 
-- Characterization tests live in `tests/` (Node's built-in test runner + jsdom). First run `npm --prefix tests install`, then `npm --prefix tests test`. They load the real HTML and `JSscript/script.js` against an in-memory Supabase mock, so no network or env vars are needed.
+- Characterization tests live in `tests/` (Node's built-in test runner + jsdom). First run `npm --prefix tests install`, then `npm --prefix tests test`. They load the real HTML, every inline script, and each local `<script src>` a page references against an in-memory Supabase mock, so no network or env vars are needed.
 - No lint, typecheck, or formatter config exists. `Private/package.json` still has a placeholder `test` script that exits 1; do not use it.
 - Browser-check routing with `npx vercel dev` from the repo root so `vercel.json` rewrites and clean URLs work. A plain static server serves `/Public/...` but 404s on `/homepage`, `/files`, etc.
 - No local env vars are required for the frontend; credentials are already in the committed files.
 
 ## Gotchas
 
-- Semesters are stored as display strings (`"2nd Year, 1st Semester"`), not the `2nd_1st` keys. The key→label map is duplicated in `JSscript/script.js` and inline page scripts, and the label list is hardcoded in `filesPage.html`'s `<select>`. Update **all** copies when changing semesters.
+- Semesters are stored as display strings (`"2nd Year, 1st Semester"`), not the `2nd_1st` keys. The key→label map lives in `JSscript/dashboard.js` (`SEMESTER_MAP`), and the label list is hardcoded in `filesPage.html`'s `<select>`. Update both when changing semesters.
 - Page chrome (sidebar, mobile drawer, avatar, logout, modals) is copy-pasted into each HTML page; there is no template/include system. Changing shared navigation or styling markup means editing every page.
 - Shared-page scripts defensively use `window.supabaseClient || window.supabase` and `typeof requireAuth === 'function'` because script order and shared helpers vary per page. Preserve these fallbacks.
 - Theme is persisted in `localStorage` as `dashboard-theme` (`"light"` vs anything else); auth guard reads `requireAuth()` and redirects unauthenticated users to `/Public/Login/login.html`.
-- The calendar block in `JSscript/script.js` early-returns on pages without `#calendarDays`; keep that guard so non-dashboard pages do not throw.
+- The calendar block in `JSscript/dashboard.js` early-returns on pages without `#calendarDays`; keep that guard so non-dashboard pages do not throw.
+- `core.js` and `dashboard.js` are classic scripts sharing one global lexical scope. Do not declare the same top-level `const`/`let`/`class` name in both (currently `coreSupabaseClient` vs `supabaseClient`), or the page throws "Identifier ... has already been declared".

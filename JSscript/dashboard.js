@@ -1,145 +1,31 @@
-const SUPABASE_URL = 'https://upuyhwvoytrdpbqsmtpd.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwdXlod3ZveXRyZHBicXNtdHBkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkxNzE3NDQsImV4cCI6MjEwNDc0Nzc0NH0.tULVpljmFAeMW6yBPaOXXd7KckVrv2BQvUqlTrI7cqE';
-
-// Default Image Fallback URLs
-const DEFAULT_AVATAR_URL = 'https://upuyhwvoytrdpbqsmtpd.supabase.co/storage/v1/object/public/avelhub-storage/68dced58fca04d5b4b757db3cf9fc873.jpg';
-const DEFAULT_CLASS_IMG_URL = 'https://upuyhwvoytrdpbqsmtpd.supabase.co/storage/v1/object/public/avelhub-storage/7791120123c7fda92c3c9271f7f8d75d.jpg';
-const DEFAULT_SCHEDULE_URL = 'https://upuyhwvoytrdpbqsmtpd.supabase.co/storage/v1/object/public/avelhub-storage/6fef60b7154764ce7aed6122938d6723.jpg';
-
-if (!window.supabaseClient && typeof supabase !== 'undefined') {
-  window.supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-}
+// ==========================================
+// DASHBOARD FEATURES
+// Loaded only by /Public/Homepage/homepage.html, after core.js.
+// ==========================================
 
 const supabaseClient = window.supabaseClient;
 
-async function requireAuth() {
-    if (!supabaseClient) return null;
+// Default Image Fallback URLs
+const DEFAULT_CLASS_IMG_URL = 'https://upuyhwvoytrdpbqsmtpd.supabase.co/storage/v1/object/public/avelhub-storage/7791120123c7fda92c3c9271f7f8d75d.jpg';
+const DEFAULT_SCHEDULE_URL = 'https://upuyhwvoytrdpbqsmtpd.supabase.co/storage/v1/object/public/avelhub-storage/6fef60b7154764ce7aed6122938d6723.jpg';
 
-    const { data: { session } } = await supabaseClient.auth.getSession();
-    const currentPath = window.location.pathname.toLowerCase();
-    
-    const isLoginPage = 
-        currentPath === '/' || 
-        currentPath === '' || 
-        currentPath === '/login' ||
-        currentPath === '/signup' ||
-        currentPath.endsWith('/login.html') || 
-        currentPath.endsWith('/signup.html');
-
-    if (!session && !isLoginPage) {
-        window.location.href = '/Public/Login/login.html';
-        return null;
-    }
-    
-    if (session && isLoginPage) {
-        window.location.href = '/Public/Homepage/homepage.html';
-        return session.user;
-    }
-
-    if (session && session.user) {
-        updateUserDisplay(session.user);
-    }
-    
-    return session ? session.user : null;
-}
-
-async function updateUserDisplay(user) {
-    if (!supabaseClient || !user) return;
-
-    const userDisplay = document.getElementById('user-display');
-    const avatarImgs = document.querySelectorAll('.avatar img'); // Targets desktop & mobile avatars
-
-    const { data: profile } = await supabaseClient
-        .from('profiles')
-        .select('username, avatar_url')
-        .eq('id', user.id)
-        .maybeSingle();
-
-    if (userDisplay) {
-        const username = 
-            profile?.username || 
-            user.user_metadata?.username || 
-            localStorage.getItem('avelhub_user') || 
-            'User';
-
-        userDisplay.textContent = username;
-    }
-
-    const avatarUrl = profile?.avatar_url || user.user_metadata?.avatar_url || DEFAULT_AVATAR_URL;
-    avatarImgs.forEach(img => {
-        img.src = avatarUrl;
-    });
-}
-
-// Helper: Upload file to Supabase Storage
-async function uploadFileToStorage(file, userId, folderType = 'avatars') {
-    if (!supabaseClient || !file || !userId) return null;
-
-    const fileExt = file.name.split('.').pop();
-    const fileName = `${userId}/${folderType}/${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
-
-    const { data, error } = await supabaseClient.storage
-        .from('avelhub-storage')
-        .upload(fileName, file, { cacheControl: '3600', upsert: true });
-
-    if (error) {
-        console.error('Upload Error:', error.message);
-        return null;
-    }
-
-    const { data: publicUrlData } = supabaseClient.storage
-        .from('avelhub-storage')
-        .getPublicUrl(fileName);
-
-    return publicUrlData.publicUrl;
-}
+// Select keys are stored in the HTML; labels are what the database stores.
+const SEMESTER_MAP = {
+  "1st_1st": "1st Year, 1st Semester",
+  "1st_2nd": "1st Year, 2nd Semester",
+  "1st_sum": "1st Year, Summer",
+  "2nd_1st": "2nd Year, 1st Semester",
+  "2nd_2nd": "2nd Year, 2nd Semester",
+  "2nd_sum": "2nd Year, Summer",
+  "3rd_1st": "3rd Year, 1st Semester",
+  "3rd_2nd": "3rd Year, 2nd Semester",
+  "3rd_sum": "3rd Year, Summer",
+  "4th_1st": "4th Year, 1st Semester",
+  "4th_2nd": "4th Year, 2nd Semester"
+};
 
 // ==========================================
-// 2. SHARED UI CONTROLS (Theme, Navigation, Logout)
-// ==========================================
-document.addEventListener('DOMContentLoaded', () => {
-  const themeToggleBtn = document.getElementById('themeToggle');
-  if (localStorage.getItem('dashboard-theme') === 'light') {
-    document.body.classList.add('light-mode');
-  }
-
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      document.body.classList.toggle('light-mode');
-      const isLight = document.body.classList.contains('light-mode');
-      localStorage.setItem('dashboard-theme', isLight ? 'light' : 'dark');
-    });
-  }
-
-  const toggleClassesBtn = document.getElementById('toggleClassesBtn');
-  const classesGrid = document.getElementById('classesGrid');
-
-  if (toggleClassesBtn && classesGrid) {
-    toggleClassesBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      classesGrid.classList.toggle('expanded');
-      toggleClassesBtn.classList.toggle('expanded');
-    });
-  }
-
-  // Handle both Desktop & Mobile Logout buttons
-  const logoutButtons = [document.getElementById('logoutBtn'), document.getElementById('mobileLogoutBtn')];
-  logoutButtons.forEach(btn => {
-    if (btn) {
-      btn.addEventListener('click', async (e) => {
-        e.preventDefault();
-        if (supabaseClient) {
-          await supabaseClient.auth.signOut();
-          window.location.href = '/Public/Login/login.html';
-        }
-      });
-    }
-  });
-});
-
-// ==========================================
-// 3. HOMEPAGE & DASHBOARD FEATURES
+// DASHBOARD BOOTSTRAP
 // ==========================================
 document.addEventListener('DOMContentLoaded', async () => {
   const user = await requireAuth();
@@ -207,6 +93,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupExamChecklist(user);
 });
 
+document.addEventListener('DOMContentLoaded', () => {
+  const toggleClassesBtn = document.getElementById('toggleClassesBtn');
+  const classesGrid = document.getElementById('classesGrid');
+
+  if (toggleClassesBtn && classesGrid) {
+    toggleClassesBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      classesGrid.classList.toggle('expanded');
+      toggleClassesBtn.classList.toggle('expanded');
+    });
+  }
+});
+
 // ==========================================
 // FEATURE: DYNAMIC HOMEPAGE CLASSES
 // ==========================================
@@ -217,23 +116,9 @@ async function fetchAndRenderClasses(user) {
 
   if (!classesGrid || !classSemSelect) return;
 
-  const semesterMap = {
-    "1st_1st": "1st Year, 1st Semester",
-    "1st_2nd": "1st Year, 2nd Semester",
-    "1st_sum": "1st Year, Summer",
-    "2nd_1st": "2nd Year, 1st Semester",
-    "2nd_2nd": "2nd Year, 2nd Semester",
-    "2nd_sum": "2nd Year, Summer",
-    "3rd_1st": "3rd Year, 1st Semester",
-    "3rd_2nd": "3rd Year, 2nd Semester",
-    "3rd_sum": "3rd Year, Summer",
-    "4th_1st": "4th Year, 1st Semester",
-    "4th_2nd": "4th Year, 2nd Semester"
-  };
-
   async function loadClasses() {
     const selectedSemKey = classSemSelect.value;
-    const targetSemester = semesterMap[selectedSemKey] || selectedSemKey;
+    const targetSemester = SEMESTER_MAP[selectedSemKey] || selectedSemKey;
 
     const { data: userClasses, error } = await supabaseClient
       .from('classes')
@@ -415,23 +300,9 @@ async function setupExamChecklist(user) {
 
   if (!tbody) return;
 
-  const semesterMap = {
-    "1st_1st": "1st Year, 1st Semester",
-    "1st_2nd": "1st Year, 2nd Semester",
-    "1st_sum": "1st Year, Summer",
-    "2nd_1st": "2nd Year, 1st Semester",
-    "2nd_2nd": "2nd Year, 2nd Semester",
-    "2nd_sum": "2nd Year, Summer",
-    "3rd_1st": "3rd Year, 1st Semester",
-    "3rd_2nd": "3rd Year, 2nd Semester",
-    "3rd_sum": "3rd Year, Summer",
-    "4th_1st": "4th Year, 1st Semester",
-    "4th_2nd": "4th Year, 2nd Semester"
-  };
-
   async function renderChecklist() {
     let selectedSemKey = classSemSelect ? classSemSelect.value : "2nd_1st";
-    let targetSemester = semesterMap[selectedSemKey] || selectedSemKey;
+    let targetSemester = SEMESTER_MAP[selectedSemKey] || selectedSemKey;
 
     // Fetch ONLY checklist items for current semester (Doesn't touch `classes` table)
     const { data: checklistRows, error } = await supabaseClient
@@ -524,40 +395,40 @@ async function setupExamChecklist(user) {
     });
   }
 
-async function handleAddChecklistSubject() {
-  if (!classNameInput) return;
-  const title = classNameInput.value.trim();
-  if (!title) return;
+  async function handleAddChecklistSubject() {
+    if (!classNameInput) return;
+    const title = classNameInput.value.trim();
+    if (!title) return;
 
-  let selectedSemKey = classSemSelect ? classSemSelect.value : "2nd_1st";
-  let targetSemester = semesterMap[selectedSemKey] || selectedSemKey;
+    let selectedSemKey = classSemSelect ? classSemSelect.value : "2nd_1st";
+    let targetSemester = SEMESTER_MAP[selectedSemKey] || selectedSemKey;
 
-  // Insert subject into exam_checklist table
-  const { data, error } = await supabaseClient
-    .from('exam_checklist')
-    .insert([{
-      user_id: user.id,
-      subject_title: title,
-      school_year: targetSemester,
-      prelims: false,
-      midterms: false,
-      semifinals: false,
-      finals: false
-    }])
-    .select();
+    // Insert subject into exam_checklist table
+    const { data, error } = await supabaseClient
+      .from('exam_checklist')
+      .insert([{
+        user_id: user.id,
+        subject_title: title,
+        school_year: targetSemester,
+        prelims: false,
+        midterms: false,
+        semifinals: false,
+        finals: false
+      }])
+      .select();
 
-  if (error) {
-    console.error('Error adding to exam checklist:', error);
-    if (error.code === '23505') { // Unique constraint violation code
-      alert(`"${title}" is already in your checklist for ${targetSemester}.`);
+    if (error) {
+      console.error('Error adding to exam checklist:', error);
+      if (error.code === '23505') { // Unique constraint violation code
+        alert(`"${title}" is already in your checklist for ${targetSemester}.`);
+      } else {
+        alert(`Failed to add class: ${error.message}`);
+      }
     } else {
-      alert(`Failed to add class: ${error.message}`);
+      classNameInput.value = '';
+      await renderChecklist(); // Immediately refresh table UI
     }
-  } else {
-    classNameInput.value = '';
-    await renderChecklist(); // Immediately refresh table UI
   }
-}
 
   // Ensure button and form events trigger the checklist adder directly
   if (addClassBtn) {
@@ -590,7 +461,7 @@ async function handleAddChecklistSubject() {
 }
 
 // ==========================================
-// 4. TASK HELPERS
+// TASK HELPERS
 // ==========================================
 async function fetchAndRenderTasks(user) {
   const taskContainer = document.getElementById('taskListContainer');
@@ -674,6 +545,9 @@ async function fetchAndRenderTasks(user) {
   });
 }
 
+// ==========================================
+// CALENDAR
+// ==========================================
 document.addEventListener("DOMContentLoaded", () => {
   let currentDate = new Date();
 
