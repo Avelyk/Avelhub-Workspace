@@ -34,4 +34,4 @@ Tables used by the frontend: `profiles`, `classes`, `class_resources`, `tasks`, 
 - Page chrome (sidebar, mobile drawer, avatar, logout, modals) is copy-pasted into each HTML page; there is no template/include system. Changing shared navigation or styling markup means editing every page.
 - Shared-page scripts defensively use `window.supabaseClient || window.supabase` and `typeof requireAuth === 'function'` because script order and shared helpers vary per page. Preserve these fallbacks.
 - Theme is persisted in `localStorage` as `dashboard-theme` (`"light"` vs anything else); auth guard reads `requireAuth()` and redirects unauthenticated users to `/Public/Login/login.html`.
-- Known bug: the calendar block at the end of `JSscript/script.js` is unguarded and throws on every page without `#calendarDays` (all pages except the dashboard). Other handlers still run; the test harness ignores this specific error but fails on any other uncaught page error.
+- The calendar block in `JSscript/script.js` early-returns on pages without `#calendarDays`; keep that guard so non-dashboard pages do not throw.

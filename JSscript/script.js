@@ -682,6 +682,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const prevBtn = document.getElementById("prevMonthBtn");
   const nextBtn = document.getElementById("nextMonthBtn");
 
+  if (!monthYearLabel || !daysGrid || !prevBtn || !nextBtn) return;
+
   function renderCalendar() {
     daysGrid.innerHTML = "";
     

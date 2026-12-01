@@ -23,11 +23,12 @@ test('about page loads for a signed-in user and shows their profile', async () =
     },
   });
 
-  const { window, document } = await loadPage('Public/Homepage/About/about.html', {
+  const { window, document, errors } = await loadPage('Public/Homepage/About/about.html', {
     supabase,
     url: 'https://avelhub.test/Public/Homepage/About/about.html',
   });
 
+  assert.equal(errors.length, 0);
   assert.equal(window.__navigations.length, 0);
   assert.equal(document.getElementById('user-display').textContent, 'avelstudent');
   assert.equal(

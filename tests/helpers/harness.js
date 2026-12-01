@@ -370,16 +370,9 @@ export async function loadPage(relativePath, options = {}) {
 
   await flush(settle);
 
-  // The shared calendar block in JSscript/script.js is unguarded, so it throws
-  // on every page that does not contain the dashboard calendar. That is a known
-  // pre-existing issue; fail on any other uncaught page error.
-  const knownCalendarError = /Cannot read properties of null \(reading 'addEventListener'\)/;
-  const unexpectedErrors = pageErrors.filter(
-    (error) => !knownCalendarError.test(String(error.message)),
-  );
-  if (unexpectedErrors.length > 0) {
+  if (pageErrors.length > 0) {
     throw new Error(
-      `Unexpected page error(s):\n${unexpectedErrors
+      `Unexpected page error(s):\n${pageErrors
         .map((error) => error.stack ?? error.message)
         .join('\n')}`,
     );
