@@ -1,46 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@400;500;600;700&display=swap');
 
 /* ==========================================
-   CSS VARIABLES & THEMING (Match qpi.html)
+   PAGE-SPECIFIC VARIABLES
+   Shared theme tokens live in /Public/shared/css/base.css.
    ========================================== */
 :root {
-  --bg-light: #18181A;
-  --sidebar-bg: #121214;
-  --sidebar-text: #EAE5D9;
-  --sidebar-text-muted: #8C8894;
-  --sidebar-lavender: #E27B88;
-  --sidebar-hover: rgba(184, 50, 66, 0.18);
   --card-bg: transparent;
-  --text-main: #FFFFFF;
-  --text-muted: #A3A0AB;
-  --accent: #B83242;
-  --accent-hover: #9E2232;
-  --border-color: rgba(184, 50, 66, 0.35);
-  --input-bg: #111113;
-  --form-bg: #212124;
-  --danger: #9E2232;
-  --danger-hover: #7A1825;
   --table-row-hover: rgba(184, 50, 66, 0.12);
 }
 
 /* Light Mode Theme Variant (Match qpi.html) */
 html.light-mode, body.light-mode {
-  --bg-light: #F4F1EA;
-  --sidebar-bg: #EAE5D9;
-  --sidebar-text: #18181A;
-  --sidebar-text-muted: #625E6B;
-  --sidebar-lavender: #B83242;
-  --sidebar-hover: rgba(184, 50, 66, 0.12);
   --card-bg: #FFFFFF;
-  --text-main: #18181A;
-  --text-muted: #625E6B;
-  --accent: #B83242;
-  --accent-hover: #9E2232;
-  --border-color: #E2C9CC;
-  --input-bg: #FFFFFF;
-  --form-bg: #FFFFFF;
-  --danger: #B83242;
-  --danger-hover: #9E2232;
   --table-row-hover: rgba(184, 50, 66, 0.08);
 }
 
@@ -79,130 +50,38 @@ body.light-mode #todoForm {
 
 /* ==========================================
    GLOBAL RESET & LAYOUT
+   Shared reset/body foundation: /Public/shared/css/base.css
    ========================================== */
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
   font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
 }
 
 body {
   display: flex;
   height: 100vh;
-  background-color: var(--bg-light);
-  color: var(--text-main);
   overflow: hidden;
   transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
               color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
 }
 
 /* ==========================================
    DESKTOP SIDEBAR
+   Shared shell declarations: /Public/shared/css/base.css
    ========================================== */
 .sidebar {
-  width: 260px;
-  background-color: var(--sidebar-bg);
-  color: var(--sidebar-text);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  flex-shrink: 0;
-  border-right: 1px solid var(--border-color);
   transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
 }
 
-.brand {
-  margin-bottom: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: 100%;
-}
-
-.brand img {
-  max-width: 100%;
-  height: auto;
-  max-height: 500px;
-  object-fit: contain;
-  display: block;
-}
-
-.nav-section-title {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--sidebar-lavender);
-  margin-bottom: 16px;
-  opacity: 0.9;
-}
-
-.nav-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
 .nav-item a {
-  display: flex;
-  align-items: center;
-  padding: 12px 16px;
-  color: var(--sidebar-text-muted);
-  text-decoration: none;
-  border-radius: 10px;
-  font-size: 14px;
   transition: background 0.2s, color 0.4s ease;
 }
 
-.nav-item.active a, .nav-item a:hover {
-  background-color: var(--sidebar-hover);
-  color: var(--sidebar-lavender);
-}
-
-.user-profile {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-top: 20px;
-  border-top: 1px dashed var(--border-color);
-}
-
 .avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  cursor: pointer;
-  border: 2px solid var(--border-color);
   transition: opacity 0.2s ease;
 }
 
 .avatar:hover {
   opacity: 0.8;
-}
-
-.avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.user-profile .name {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--sidebar-text);
 }
 
 .sidebar > div:nth-child(2) {
@@ -981,13 +860,8 @@ body {
 
 /* ==========================================
    MOBILE COMPONENTS & MEDIA QUERIES
+   Hidden-by-default shell: /Public/shared/css/base.css
    ========================================== */
-.mobile-top-bar, 
-.mobile-bottom-nav, 
-.side-drawer, 
-.drawer-overlay {
-  display: none;
-}
 
 @media (max-width: 768px) {
   body {
@@ -1001,75 +875,9 @@ body {
     display: none !important;
   }
 
-  .mobile-top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 16px;
-    background-color: var(--sidebar-bg);
-    border-bottom: 1px solid var(--border-color);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-
   .menu-btn {
     background: none;
     border: none;
-    color: var(--accent);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-  }
-
-  .mobile-brand img {
-    height: 58px;
-    object-fit: contain;
-  }
-
-  .mobile-top-bar .avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid var(--border-color);
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .mobile-top-bar .avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .mobile-bottom-nav {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 60px;
-    background-color: var(--sidebar-bg);
-    border-top: 1px solid var(--border-color);
-    z-index: 100;
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-
-  .nav-tab {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-decoration: none;
-    color: var(--sidebar-text-muted);
-    font-size: 11px;
-    gap: 3px;
-  }
-
-  .nav-tab.active, .nav-tab:hover {
     color: var(--accent);
   }
 
@@ -1080,28 +888,12 @@ body {
   }
 
   .side-drawer {
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    top: 0;
-    left: -280px;
-    width: 260px;
-    height: 100%;
-    background-color: var(--sidebar-bg);
     box-shadow: 2px 0 10px rgba(0,0,0,0.5);
-    z-index: 200;
     transition: left 0.3s ease;
     padding: 20px;
   }
 
-  .side-drawer.open {
-    left: 0;
-  }
-
   .drawer-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     margin-bottom: 20px;
   }
 
@@ -1110,7 +902,6 @@ body {
     border: none;
     color: var(--text-main);
     font-size: 18px;
-    cursor: pointer;
   }
 
   .side-drawer .utility-links ul {
@@ -1138,26 +929,15 @@ body {
     color: var(--sidebar-lavender);
   }
 
-  .drawer-footer {
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px dashed var(--border-color);
-  }
-
   .drawer-logout-btn {
-    display: flex;
-    align-items: center;
     gap: 8px;
     background: none;
     border: none;
     color: var(--danger);
     font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
   }
 
   .drawer-overlay {
-    position: fixed;
     top: 0;
     left: 0;
     width: 100vw;

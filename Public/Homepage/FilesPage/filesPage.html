@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Activity Tracker - Files</title>
     
+    <link rel="stylesheet" href="/Public/shared/css/base.css">
     <link rel="stylesheet" href="styles.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="/JSscript/script.js" defer></script>
+    <script src="/JSscript/core.js" defer></script>
     <script>
       if (localStorage.getItem('dashboard-theme') === 'light') {
         document.documentElement.classList.add('light-mode');
@@ -421,7 +422,7 @@
                                     <div class="card-dropdown-menu" id="menu-${c.id}">
                                         <button type="button" class="delete-class-btn" data-id="${c.id}">Delete Class</button>
                                     </div>
-                                    <a href="./2Y1S/class.html?id=${c.id}" class="card-link">
+                                    <a href="./ClassDetail/class.html?id=${c.id}" class="card-link">
                                         <div class="image-container">
                                             <img src="${c.image_url || DEFAULT_CLASS_IMG}" alt="${c.title}">
                                         </div>
