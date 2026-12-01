@@ -1,46 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=VT323&display=swap');
 
 /* ==========================================================================
-   1. Theme Variables & Dark/Light Mode
+   1. Page-Specific Variables (shared theme tokens: shared/css/base.css)
    ========================================================================== */
 :root {
-  --bg-light: #18181A;
-  --sidebar-bg: #121214;
-  --sidebar-text: #EAE5D9;
-  --sidebar-text-muted: #8C8894;
-  --sidebar-lavender: #E27B88;
-  --sidebar-hover: rgba(184, 50, 66, 0.18);
   --card-bg: #212124;
-  --text-main: #FFFFFF;
-  --text-muted: #A3A0AB;
-  --accent: #B83242;
-  --accent-hover: #9E2232;
-  --border-color: rgba(184, 50, 66, 0.35);
-  --input-bg: #111113;
-  --form-bg: #212124;
   --shadow-main: 0 10px 30px rgba(0, 0, 0, 0.35);
-  --danger: #9E2232;
-  --danger-hover: #7A1825;
 }
 
 html.light-mode, body.light-mode {
-  --bg-light: #F4F1EA;
-  --sidebar-bg: #EAE5D9;
-  --sidebar-text: #18181A;
-  --sidebar-text-muted: #625E6B;
-  --sidebar-lavender: #B83242;
-  --sidebar-hover: rgba(184, 50, 66, 0.12);
   --card-bg: #FFFFFF;
-  --text-main: #18181A;
-  --text-muted: #625E6B;
-  --accent: #B83242;
-  --accent-hover: #9E2232;
-  --border-color: #E2C9CC;
-  --input-bg: #FFFFFF;
-  --form-bg: #FFFFFF;
   --shadow-main: 0 8px 24px rgba(24, 24, 26, 0.06);
-  --danger: #B83242;
-  --danger-hover: #9E2232;
 }
 
 /* ==========================================================================
