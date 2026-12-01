@@ -442,13 +442,8 @@ body {
 
 /* ==========================================================================
    7. Mobile Hidden Components (Default Desktop)
+   Hidden-by-default shell: /Public/shared/css/base.css
    ========================================================================== */
-.mobile-top-bar, 
-.mobile-bottom-nav, 
-.side-drawer, 
-.drawer-overlay {
-  display: none;
-}
 
 /* ==========================================================================
    8. Mobile View Rules
@@ -481,18 +476,6 @@ body {
   }
 
   /* Mobile Top Bar */
-  .mobile-top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 16px;
-    background-color: var(--sidebar-bg);
-    border-bottom: 1px solid var(--border-color);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-
   .menu-btn,
   .menu-btn:hover {
     background: transparent !important;
@@ -500,64 +483,13 @@ body {
     color: var(--accent) !important;
     transform: none !important;
     padding: 0 !important;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-  }
-
-  .mobile-brand img {
-    height: 58px;
-    object-fit: contain;
-  }
-
-  .mobile-top-bar .avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid var(--border-color);
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .mobile-top-bar .avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
   }
 
   /* Bottom Navigation Bar */
-  .mobile-bottom-nav {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 60px;
-    background-color: var(--sidebar-bg);
-    border-top: 1px solid var(--border-color);
-    z-index: 100;
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-
   .nav-tab {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     justify-content: center;
     flex: 1;
-    text-decoration: none;
-    color: var(--sidebar-text-muted);
-    font-size: 11px;
-    gap: 3px;
     text-align: center;
-  }
-
-  .nav-tab.active, .nav-tab:hover {
-    color: var(--accent);
   }
 
   .nav-tab .pixel-icon {
@@ -569,38 +501,20 @@ body {
 
   /* Side Drawer Component */
   .side-drawer {
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    top: 0;
-    left: -280px;
-    width: 260px;
-    height: 100%;
-    background-color: var(--sidebar-bg);
     box-shadow: 4px 0 16px rgba(0, 0, 0, 0.4);
-    z-index: 200;
     transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     padding: 28px 20px;
     overflow-y: auto;
   }
 
-  .side-drawer.open {
-    left: 0;
-  }
-
   .drawer-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     margin-bottom: 28px;
   }
 
   /* Exact style for the "LINKS & SETTINGS" header text */
   .drawer-title {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 11px;
     font-weight: 600;
-    text-transform: uppercase;
     letter-spacing: 1.5px;
     color: var(--sidebar-lavender);
   }
@@ -614,7 +528,6 @@ body {
     line-height: 1;
     transform: none !important;
     padding: 0 !important;
-    cursor: pointer;
     opacity: 0.8;
   }
 
@@ -660,30 +573,19 @@ body {
   }
 
   /* Drawer Footer & Logout Button */
-  .drawer-footer {
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px dashed var(--border-color);
-  }
-
   .drawer-logout-btn,
   .drawer-logout-btn:hover {
-    display: flex;
-    align-items: center;
     gap: 10px;
     background: transparent !important;
     border: none !important;
     color: var(--danger) !important;
     font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
     width: 100%;
     padding: 8px 0 !important;
     transform: none !important;
   }
 
   .drawer-overlay {
-    position: fixed;
     top: 0;
     left: 0;
     width: 100vw;

@@ -168,3 +168,139 @@ body {
   object-fit: cover;
   display: block;
 }
+
+/* ==========================================================================
+   MOBILE SHELL (max-width: 768px)
+   Hidden on desktop; page stylesheets keep drawer sizing/shadow/timing,
+   nav-tab layout, the overlay open/close mechanism, and title typography,
+   which differ per page.
+   ========================================================================== */
+.mobile-top-bar,
+.mobile-bottom-nav,
+.side-drawer,
+.drawer-overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .menu-btn,
+  .menu-btn:hover {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+
+  .mobile-brand img {
+    height: 58px;
+    object-fit: contain;
+  }
+
+  .mobile-top-bar .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mobile-top-bar .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .mobile-bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: var(--sidebar-bg);
+    border-top: 1px solid var(--border-color);
+    z-index: 100;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .nav-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--sidebar-text-muted);
+    font-size: 11px;
+    gap: 3px;
+  }
+
+  .nav-tab.active,
+  .nav-tab:hover {
+    color: var(--accent);
+  }
+
+  .side-drawer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 260px;
+    height: 100%;
+    background-color: var(--sidebar-bg);
+    z-index: 200;
+  }
+
+  .side-drawer.open {
+    left: 0;
+  }
+
+  .drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drawer-title {
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+
+  .close-btn,
+  .close-btn:hover {
+    cursor: pointer;
+  }
+
+  .drawer-overlay {
+    position: fixed;
+  }
+
+  .drawer-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border-color);
+  }
+
+  .drawer-logout-btn,
+  .drawer-logout-btn:hover {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+  }
+}
