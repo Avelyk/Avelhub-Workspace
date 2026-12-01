@@ -5,7 +5,6 @@
 - AvelHub is a static, multi-page HTML/CSS/vanilla-JS app (student dashboard). There is **no root `package.json`, bundler, or build step**.
 - Auth, database, and file storage are all **Supabase** (hosted). There is no application backend in this repo.
 - Deployed to Vercel; `vercel.json` is the routing source of truth. `index.html` is only a meta-refresh to `/Public/Login/login.html`.
-- `Private/` is an **abandoned Express/Mongoose stub**: `package.json` points at a `server.js` that does not exist, and nothing in the site imports it. Do not treat it as the backend or try to "fix" `npm start`; it is unused.
 
 ## Entrypoints and routing
 
@@ -24,7 +23,7 @@ Tables used by the frontend: `profiles`, `classes`, `class_resources`, `tasks`, 
 ## Verification
 
 - Characterization tests live in `tests/` (Node's built-in test runner + jsdom). First run `npm --prefix tests install`, then `npm --prefix tests test`. They load the real HTML, every inline script, and each local `<script src>` a page references against an in-memory Supabase mock, so no network or env vars are needed.
-- No lint, typecheck, or formatter config exists. `Private/package.json` still has a placeholder `test` script that exits 1; do not use it.
+- No lint, typecheck, or formatter config exists.
 - Browser-check routing with `npx vercel dev` from the repo root so `vercel.json` rewrites and clean URLs work. A plain static server serves `/Public/...` but 404s on `/homepage`, `/files`, etc.
 - No local env vars are required for the frontend; credentials are already in the committed files.
 
