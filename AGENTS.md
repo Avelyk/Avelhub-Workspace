@@ -11,7 +11,7 @@
 - `vercel.json` rewrites define the public URLs: `/`, `/login`, `/signup`, `/homepage`, `/files`, `/about`, `/qpi` → files under `Public/`. Add a matching rewrite if a new page needs a clean top-level URL, and use `/Public/...` absolute links (existing pages do).
 - Authenticated pages load the Supabase CDN script, then `/JSscript/core.js` (shared auth guard `requireAuth`, profile/avatar helpers, `uploadFileToStorage`, theme toggle, logout). The dashboard additionally loads `/JSscript/dashboard.js`. Login/signup are self-contained and duplicate their own Supabase client setup.
 - `Public/Homepage/homepage.html` = dashboard; `FilesPage/filesPage.html` = class list; `QPICompute/QPI.html` = calculator; `About/about.html` = about.
-- `Public/Homepage/FilesPage/2Y1S/class.html?id=<class id>` is the single class-detail page for **every** semester. The `2Y1S` folder name is historical; all class cards link here with `?id=`.
+- `Public/Homepage/FilesPage/ClassDetail/class.html?id=<class id>` is the single class-detail page for **every** semester. All class cards link here with `?id=`.
 
 ## Supabase data model
 

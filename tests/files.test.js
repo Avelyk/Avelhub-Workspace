@@ -84,9 +84,9 @@ test('files page groups classes by semester in academic order and links to detai
     anchor.getAttribute('href'),
   );
   assert.deepEqual(links, [
-    './2Y1S/class.html?id=class-1',
-    './2Y1S/class.html?id=class-2',
-    './2Y1S/class.html?id=class-3',
+    './ClassDetail/class.html?id=class-1',
+    './ClassDetail/class.html?id=class-2',
+    './ClassDetail/class.html?id=class-3',
   ]);
 });
 

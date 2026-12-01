@@ -9,5 +9,12 @@
     { "source": "/files", "destination": "/Public/Homepage/FilesPage/filesPage.html" },
     { "source": "/about", "destination": "/Public/Homepage/About/about.html" },
     { "source": "/qpi", "destination": "/Public/Homepage/QPICompute/QPI.html" }
+  ],
+  "redirects": [
+    {
+      "source": "/Public/Homepage/FilesPage/2Y1S/:path*",
+      "destination": "/Public/Homepage/FilesPage/ClassDetail/:path*",
+      "permanent": true
+    }
   ]
 }

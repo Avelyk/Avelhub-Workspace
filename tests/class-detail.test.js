@@ -27,13 +27,13 @@ const CLASS = {
 };
 
 const PAGE_URL =
-  'https://avelhub.test/Public/Homepage/FilesPage/2Y1S/class.html?id=class-1';
+  'https://avelhub.test/Public/Homepage/FilesPage/ClassDetail/class.html?id=class-1';
 
 function classPage(tables = {}) {
   const supabase = createSupabaseMock({ user: USER, tables });
   return {
     supabase,
-    page: loadPage('Public/Homepage/FilesPage/2Y1S/class.html', {
+    page: loadPage('Public/Homepage/FilesPage/ClassDetail/class.html', {
       supabase,
       url: PAGE_URL,
     }),

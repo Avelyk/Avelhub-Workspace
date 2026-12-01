@@ -50,7 +50,7 @@ test('dashboard filters classes by the selected semester and links to the detail
   assert.equal(cards.length, 1, 'only the default semester should render');
   assert.equal(
     cards[0].getAttribute('href'),
-    '/Public/Homepage/FilesPage/2Y1S/class.html?id=class-1',
+    '/Public/Homepage/FilesPage/ClassDetail/class.html?id=class-1',
   );
   assert.match(cards[0].textContent, /CS 101/);
   assert.match(cards[0].textContent, /Introduction to Computing/);
@@ -64,7 +64,7 @@ test('dashboard filters classes by the selected semester and links to the detail
   assert.equal(secondCards.length, 1);
   assert.equal(
     secondCards[0].getAttribute('href'),
-    '/Public/Homepage/FilesPage/2Y1S/class.html?id=class-2',
+    '/Public/Homepage/FilesPage/ClassDetail/class.html?id=class-2',
   );
   assert.match(secondCards[0].textContent, /CS 301/);
 

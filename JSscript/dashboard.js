@@ -156,7 +156,7 @@ async function fetchAndRenderClasses(user) {
       }
 
       return `
-        <a href="/Public/Homepage/FilesPage/2Y1S/class.html?id=${item.id}" class="class-card-link">
+        <a href="/Public/Homepage/FilesPage/ClassDetail/class.html?id=${item.id}" class="class-card-link">
           <div class="class-card">
             <div class="class-img-wrapper">
               <img 
